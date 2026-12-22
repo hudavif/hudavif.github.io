@@ -497,10 +497,25 @@ iconify-icon {
   border-color: var(--border);
 }
 
+.nav a.is-active,
+.nav a[aria-current="page"] {
+  color: var(--brown-glow);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  font-weight: 600;
+}
+
 .nav a.nav-cta {
   color: var(--cta-text);
   background: var(--cta-bg);
   border-color: var(--accent-border);
+}
+
+.nav a.nav-cta.is-active {
+  background: var(--grad-primary);
+  color: #fffaf3;
+  border-color: rgba(247, 214, 174, 0.42);
+  box-shadow: 0 0 18px rgba(215, 166, 116, 0.28);
 }
 
 .nav a.nav-cta:hover {
@@ -1789,10 +1804,184 @@ body.is-loading .chat-fab {
 }
 
 /* =========================================================
+   Multi-Page Header, Overview Grid & Pager
+   ========================================================= */
+.page-hero {
+  padding: clamp(2.5rem, 6vw, 3.75rem) 0 clamp(1.5rem, 3vw, 2rem);
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.breadcrumb a {
+  color: var(--brown-light);
+  transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+  color: var(--brown-glow);
+  text-decoration: underline;
+}
+
+.page-title {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.9rem, 5vw, 2.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.page-subtitle {
+  margin: 0;
+  max-width: 640px;
+  font-size: clamp(0.96rem, 2vw, 1.06rem);
+  color: var(--text-muted);
+}
+
+.page-section {
+  padding: 0 0 clamp(3rem, 6vw, 4.5rem);
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+}
+
+.quick-card {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.quick-card:hover {
+  transform: translateY(-2px);
+}
+
+.quick-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.02rem;
+}
+
+.quick-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.quick-link-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--brown-glow);
+}
+
+.page-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+}
+
+.pager-link:hover {
+  border-color: var(--border-bright);
+  background: var(--surface-strong);
+  transform: translateY(-1px);
+}
+
+.pager-link small {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+}
+
+.pager-link strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.pager-link.pager-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.pager-link iconify-icon {
+  color: var(--brown-light);
+}
+
+body.is-loading .breadcrumb,
+body.is-loading .page-title,
+body.is-loading .page-subtitle,
+body.is-loading .quick-card h3,
+body.is-loading .quick-card p,
+body.is-loading .quick-link-meta,
+body.is-loading .pager-link {
+  color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background-image: linear-gradient(
+    90deg,
+    var(--skel-base) 20%,
+    var(--skel-shine) 50%,
+    var(--skel-base) 80%
+  ) !important;
+  background-color: transparent !important;
+  background-size: 200% 100% !important;
+  background-repeat: no-repeat !important;
+  animation: skeletonShimmer 1.35s ease-in-out infinite !important;
+  border-radius: var(--r-xs);
+  user-select: none;
+}
+
+body.is-loading .page-title,
+body.is-loading .breadcrumb,
+body.is-loading .quick-card h3,
+body.is-loading .quick-link-meta {
+  width: fit-content;
+  max-width: 100%;
+}
+
+body.is-loading .pager-link small,
+body.is-loading .pager-link strong,
+body.is-loading .breadcrumb a,
+body.is-loading .breadcrumb span,
+body.is-loading .quick-link-meta span {
+  color: transparent !important;
+  background: none !important;
+}
+
+/* =========================================================
    Responsive Breakpoints
    ========================================================= */
 @media (max-width: 960px) {
-  .skills-grid {
+  .skills-grid,
+  .quick-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1852,8 +2041,21 @@ body.is-loading .chat-fab {
   }
 
   .highlight-strip,
-  .skills-grid {
+  .skills-grid,
+  .quick-grid {
     grid-template-columns: 1fr;
+  }
+
+  .page-pager {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pager-link,
+  .pager-link.pager-next {
+    margin-left: 0;
+    justify-content: space-between;
+    text-align: left;
   }
 
   .hero-actions,

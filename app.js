@@ -1,0 +1,259 @@
+(function () {
+  // 1. Theme toggle (Light / Dark) with persistence
+  const themeToggle = document.querySelector(".theme-toggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+    const isLight = theme === "light";
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(isLight));
+      themeToggle.setAttribute(
+        "aria-label",
+        isLight ? "Beralih ke mode gelap" : "Beralih ke mode terang"
+      );
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isLight ? "#f7f1e8" : "#18100b");
+    }
+  };
+
+  if (themeToggle) {
+    const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+    applyTheme(currentTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const active = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(active);
+    });
+  }
+
+  // 2. Mobile menu toggle
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mainNav = document.querySelector("#main-nav");
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
+      );
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Buka menu navigasi");
+      });
+    });
+  }
+
+  // 3. Cursor-reactive tech spotlight on cards
+  const glowCards = document.querySelectorAll(".glow-card");
+  const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (supportsHover) {
+    glowCards.forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mx", `${x}px`);
+        card.style.setProperty("--my", `${y}px`);
+      });
+    });
+  }
+
+  // 4. Skeleton loading 1:1 + Topbar loading & scroll progress bar
+  const mainEl = document.querySelector("main");
+  const revealItems = document.querySelectorAll(".reveal");
+  const topProgress = document.querySelector("#top-progress");
+  const topProgressBar = document.querySelector("#top-progress-bar");
+
+  let progressValue = 8;
+  const setProgress = (value) => {
+    progressValue = Math.min(100, Math.max(progressValue, value));
+    if (topProgressBar) {
+      topProgressBar.style.width = `${progressValue}%`;
+    }
+  };
+
+  setProgress(18);
+  const progressTimer = window.setInterval(() => {
+    if (progressValue < 88) {
+      const step = progressValue < 50 ? 14 : progressValue < 75 ? 6 : 2;
+      setProgress(progressValue + step);
+    }
+  }, 100);
+
+  const startScrollReveal = () => {
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    }
+  };
+
+  let isScrollTracking = false;
+  let scrollTicking = false;
+
+  const updateScrollProgress = () => {
+    if (!isScrollTracking || !topProgressBar || !topProgress) return;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+    const percent = ratio * 100;
+    topProgressBar.style.width = `${percent.toFixed(2)}%`;
+    topProgress.classList.toggle("is-empty", percent < 0.2);
+  };
+
+  const onScrollOrResize = () => {
+    if (!isScrollTracking || scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(() => {
+      updateScrollProgress();
+      scrollTicking = false;
+    });
+  };
+
+  window.addEventListener("scroll", onScrollOrResize, { passive: true });
+  window.addEventListener("resize", onScrollOrResize, { passive: true });
+
+  const finishSkeleton = (() => {
+    let done = false;
+    return () => {
+      if (done) return;
+      done = true;
+      window.clearInterval(progressTimer);
+      setProgress(100);
+      document.body.classList.remove("is-loading");
+      document.body.classList.add("skeleton-done");
+      if (mainEl) mainEl.setAttribute("aria-busy", "false");
+      startScrollReveal();
+
+      window.setTimeout(() => {
+        isScrollTracking = true;
+        if (topProgress) topProgress.classList.add("is-scroll-mode");
+        updateScrollProgress();
+      }, 260);
+    };
+  })();
+
+  const minSkeletonMs = 650;
+  const loadStart = performance.now();
+
+  const scheduleFinish = () => {
+    const elapsed = performance.now() - loadStart;
+    const remaining = Math.max(0, minSkeletonMs - elapsed);
+    window.setTimeout(finishSkeleton, remaining);
+  };
+
+  if (document.readyState === "complete") {
+    scheduleFinish();
+  } else {
+    window.addEventListener("load", scheduleFinish, { once: true });
+    window.setTimeout(finishSkeleton, 1600);
+  }
+
+  // 5. Floating WhatsApp Chat Modal
+  const chatFab = document.querySelector("#chat-fab");
+  const chatModal = document.querySelector("#chat-modal");
+  const chatBackdrop = document.querySelector("#chat-backdrop");
+  const chatClose = document.querySelector("#chat-close");
+  const chatForm = document.querySelector("#chat-form");
+  const chatNameInput = document.querySelector("#chat-name");
+  const chatMessageInput = document.querySelector("#chat-message");
+  const chatFeedback = document.querySelector("#chat-feedback");
+  const waNumber = "6285792412090";
+
+  const setChatOpen = (open) => {
+    if (!chatFab || !chatModal || !chatBackdrop) return;
+    chatModal.classList.toggle("is-open", open);
+    chatBackdrop.classList.toggle("is-open", open);
+    chatFab.classList.toggle("is-open", open);
+    chatFab.setAttribute("aria-expanded", String(open));
+    chatFab.setAttribute(
+      "aria-label",
+      open ? "Tutup chat WhatsApp" : "Buka chat WhatsApp"
+    );
+    chatModal.setAttribute("aria-hidden", String(!open));
+    chatBackdrop.setAttribute("aria-hidden", String(!open));
+
+    if (open && chatNameInput) {
+      if (chatFeedback) {
+        chatFeedback.textContent = "";
+        chatFeedback.className = "chat-feedback";
+      }
+      window.setTimeout(() => chatNameInput.focus(), 180);
+    }
+  };
+
+  if (chatFab) {
+    chatFab.addEventListener("click", () => {
+      const isOpen = chatModal ? chatModal.classList.contains("is-open") : false;
+      setChatOpen(!isOpen);
+    });
+  }
+
+  if (chatClose) {
+    chatClose.addEventListener("click", () => setChatOpen(false));
+  }
+
+  if (chatBackdrop) {
+    chatBackdrop.addEventListener("click", () => setChatOpen(false));
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && chatModal && chatModal.classList.contains("is-open")) {
+      setChatOpen(false);
+    }
+  });
+
+  if (chatForm && chatNameInput && chatMessageInput && chatFeedback) {
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = chatNameInput.value.trim();
+      const message = chatMessageInput.value.trim();
+
+      if (!name || !message) {
+        chatFeedback.textContent = "Mohon lengkapi nama dan pesan terlebih dahulu.";
+        chatFeedback.className = "chat-feedback is-error";
+        if (!name) {
+          chatNameInput.focus();
+        } else {
+          chatMessageInput.focus();
+        }
+        return;
+      }
+
+      const text = `Assalamu'alaikum, saya *${name}*.\n\n${message}`;
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+
+      chatFeedback.textContent = "Mengalihkan ke WhatsApp...";
+      chatFeedback.className = "chat-feedback is-success";
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+
+      window.setTimeout(() => {
+        chatForm.reset();
+        setChatOpen(false);
+      }, 650);
+    });
+  }
+})();

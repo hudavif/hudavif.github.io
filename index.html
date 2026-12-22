@@ -18,11 +18,11 @@
   </script>
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <script>
-    document.body.classList.add("is-loading");
-  </script>
+  <script>document.body.classList.add("is-loading");</script>
+
   <!-- Ambient Tech Lighting Background -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="tech-grid"></div>
@@ -35,7 +35,7 @@
   <!-- Header -->
   <header class="site-header">
     <div class="container nav-wrapper">
-      <a href="#beranda" class="brand">
+      <a href="index.html" class="brand" aria-current="page">
         <span class="brand-mark"></span>
         <span class="brand-text">Huda Avif<span>.</span></span>
       </a>
@@ -65,23 +65,23 @@
       </div>
 
       <nav id="main-nav" class="nav" aria-label="Navigasi utama">
-        <a href="#tentang">
+        <a href="tentang.html">
           <iconify-icon icon="solar:user-rounded-linear" width="17" height="17"></iconify-icon>
           <span>Tentang</span>
         </a>
-        <a href="#pendidikan">
+        <a href="pendidikan.html">
           <iconify-icon icon="solar:square-academic-cap-bold-duotone" width="17" height="17"></iconify-icon>
           <span>Pendidikan</span>
         </a>
-        <a href="#pengalaman">
+        <a href="pengalaman.html">
           <iconify-icon icon="solar:case-round-bold-duotone" width="17" height="17"></iconify-icon>
           <span>Pengalaman</span>
         </a>
-        <a href="#kemampuan">
+        <a href="kemampuan.html">
           <iconify-icon icon="solar:cpu-bolt-bold-duotone" width="17" height="17"></iconify-icon>
           <span>Kemampuan</span>
         </a>
-        <a href="#kontak" class="nav-cta">
+        <a href="kontak.html" class="nav-cta">
           <iconify-icon icon="solar:letter-linear" width="17" height="17"></iconify-icon>
           <span>Kontak</span>
         </a>
@@ -92,7 +92,7 @@
     </div>
   </header>
 
-  <main id="beranda" aria-busy="true">
+  <main aria-busy="true">
     <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
@@ -119,7 +119,7 @@
               <iconify-icon icon="solar:letter-bold-duotone" width="19" height="19"></iconify-icon>
               <span>Kirim Email</span>
             </a>
-            <a href="#pengalaman" class="btn btn-ghost">
+            <a href="pengalaman.html" class="btn btn-ghost">
               <span>Lihat Pengalaman</span>
               <iconify-icon icon="solar:arrow-right-up-outline" width="18" height="18"></iconify-icon>
             </a>
@@ -169,396 +169,87 @@
       </div>
     </section>
 
-    <!-- Tentang Saya & Data Diri -->
-    <section id="tentang" class="section">
+    <!-- Ringkasan Halaman -->
+    <section class="section section-tinted">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">
-            <iconify-icon icon="solar:user-rounded-bold-duotone" width="16" height="16"></iconify-icon>
-            Profil
+            <iconify-icon icon="solar:layers-bold-duotone" width="16" height="16"></iconify-icon>
+            Jelajahi Profil
           </span>
-          <h2 class="section-title">Tentang Saya</h2>
+          <h2 class="section-title">Menu Halaman</h2>
         </div>
 
-        <div class="about-grid">
-          <div class="card glow-card about-card reveal">
-            <p class="lead-text">
-              Saya adalah seorang <strong>pendidik profesional</strong> dengan pengalaman luas di bidang
-              pendidikan ilmu keislaman tahfidz Al-Qur'an.
-            </p>
-            <p>
-              Selain kompetensi akademik, saya juga memiliki kemampuan teknis dalam
-              <strong>desain grafis</strong>, <strong>editing foto &amp; video</strong>,
-              serta <strong>pengolahan dokumen dengan Microsoft Office</strong> — keahlian
-              yang sangat membantu dalam menciptakan materi pembelajaran modern dan menarik.
-            </p>
-            <div class="highlight-strip">
-              <div class="highlight-item">
-                <iconify-icon icon="solar:book-bookmark-bold-duotone" width="22" height="22"></iconify-icon>
-                <div>
-                  <strong>Pendidikan &amp; Tahfidz</strong>
-                  <span>Al-Qur'an, Hadis &amp; Diniyah</span>
-                </div>
-              </div>
-              <div class="highlight-item">
-                <iconify-icon icon="solar:cpu-bolt-bold-duotone" width="22" height="22"></iconify-icon>
-                <div>
-                  <strong>Kreatif &amp; Teknologi</strong>
-                  <span>Desain, Media &amp; AI Training</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card glow-card info-card reveal">
-            <h3 class="card-heading">
-              <iconify-icon icon="solar:document-text-bold-duotone" width="20" height="20"></iconify-icon>
-              <span>Data Diri</span>
-            </h3>
-            <dl class="info-list">
-              <div class="info-row">
-                <dt>
-                  <iconify-icon icon="solar:calendar-bold-duotone" width="16" height="16"></iconify-icon>
-                  Tempat / Tanggal Lahir
-                </dt>
-                <dd>Pasuruan, 06 Agustus 1998</dd>
-              </div>
-              <div class="info-row">
-                <dt>
-                  <iconify-icon icon="solar:user-rounded-bold-duotone" width="16" height="16"></iconify-icon>
-                  Jenis Kelamin
-                </dt>
-                <dd>Laki-Laki</dd>
-              </div>
-              <div class="info-row">
-                <dt>
-                  <iconify-icon icon="solar:check-circle-bold-duotone" width="16" height="16"></iconify-icon>
-                  Status
-                </dt>
-                <dd>Menikah</dd>
-              </div>
-              <div class="info-row">
-                <dt>
-                  <iconify-icon icon="solar:book-bookmark-bold-duotone" width="16" height="16"></iconify-icon>
-                  Agama
-                </dt>
-                <dd>Islam</dd>
-              </div>
-              <div class="info-row">
-                <dt>
-                  <iconify-icon icon="solar:flag-bold-duotone" width="16" height="16"></iconify-icon>
-                  Kewarganegaraan
-                </dt>
-                <dd>Indonesia</dd>
-              </div>
-              <div class="info-row">
-                <dt>
-                  <iconify-icon icon="solar:map-point-bold-duotone" width="16" height="16"></iconify-icon>
-                  Domisili
-                </dt>
-                <dd>Banjaragung Bareng Jombang</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pendidikan -->
-    <section id="pendidikan" class="section section-tinted">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">
-            <iconify-icon icon="solar:square-academic-cap-bold-duotone" width="16" height="16"></iconify-icon>
-            Latar Belakang
-          </span>
-          <h2 class="section-title">Pendidikan Formal &amp; Non Formal</h2>
-        </div>
-
-        <div class="edu-columns">
-          <div class="edu-group reveal">
-            <h3 class="group-label">
-              <iconify-icon icon="solar:square-academic-cap-bold-duotone" width="20" height="20"></iconify-icon>
-              <span>Pendidikan Formal</span>
-            </h3>
-            <div class="timeline-list">
-              <article class="card glow-card edu-item">
-                <span class="year-tag">2017 – 2021</span>
-                <h4>S1 Ilmu Hadis</h4>
-                <p>UIN Sunan Ampel Surabaya</p>
-              </article>
-              <article class="card glow-card edu-item">
-                <span class="year-tag">2014 – 2017</span>
-                <h4>MA Ma'arif Sukorejo</h4>
-                <p>Pasuruan</p>
-              </article>
-              <article class="card glow-card edu-item">
-                <span class="year-tag">2011 – 2014</span>
-                <h4>MTs Ma'arif Sukorejo</h4>
-                <p>Pasuruan</p>
-              </article>
-              <article class="card glow-card edu-item">
-                <span class="year-tag">2007 – 2011</span>
-                <h4>MI Miftahul Ulum Sumbersuko</h4>
-                <p>Purwosari</p>
-              </article>
-            </div>
-          </div>
-
-          <div class="edu-group reveal">
-            <h3 class="group-label">
-              <iconify-icon icon="solar:book-bookmark-bold-duotone" width="20" height="20"></iconify-icon>
-              <span>Pendidikan Non Formal (Pesantren)</span>
-            </h3>
-            <div class="timeline-list">
-              <article class="card glow-card edu-item">
-                <span class="year-tag">2017 – 2023</span>
-                <h4>Pondok Pesantren Al-Jihad</h4>
-                <p>Surabaya</p>
-              </article>
-              <article class="card glow-card edu-item">
-                <span class="year-tag">2011 – 2017</span>
-                <h4>Pondok Pesantren Al-Hidayah</h4>
-                <p>Sukorejo</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pengalaman Kerja -->
-    <section id="pengalaman" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">
-            <iconify-icon icon="solar:case-round-bold-duotone" width="16" height="16"></iconify-icon>
-            Perjalanan Karier
-          </span>
-          <h2 class="section-title">Pengalaman Kerja</h2>
-        </div>
-
-        <div class="experience-grid">
-          <article class="card glow-card exp-card reveal">
-            <div class="exp-top">
-              <div class="icon-box">
-                <iconify-icon icon="solar:book-bookmark-bold-duotone" width="24" height="24"></iconify-icon>
-              </div>
-              <div>
-                <span class="exp-tag">Pendidikan Diniyah</span>
-                <h3>Madrasah Diniyah Pesantren</h3>
-              </div>
-            </div>
-            <ul class="clean-list">
-              <li>Pembinaan karakter dan etika murid</li>
-              <li>Pengembangan sistem pembelajaran berbasis interaksi</li>
-              <li>Pengajar Fiqh, Nahwu, Shorof dan Akhlaq</li>
-            </ul>
-          </article>
-
-          <article class="card glow-card exp-card reveal">
-            <div class="exp-top">
-              <div class="icon-box">
-                <iconify-icon icon="solar:square-academic-cap-bold-duotone" width="24" height="24"></iconify-icon>
-              </div>
-              <div>
-                <span class="exp-tag">SMP</span>
-                <h3>SMP Raudlatul Jannah Sidoarjo</h3>
-              </div>
-            </div>
-            <ul class="clean-list">
-              <li>Pengampu Tahfidz, Tilawah, dan Tarjim (Pemahaman Makna)</li>
-              <li>Pengajar Al-Qur'an</li>
-            </ul>
-          </article>
-
-          <article class="card glow-card exp-card reveal">
-            <div class="exp-top">
-              <div class="icon-box">
-                <iconify-icon icon="solar:layers-bold-duotone" width="24" height="24"></iconify-icon>
-              </div>
-              <div>
-                <span class="exp-tag">SMA</span>
-                <h3>SMA Raudlatul Jannah Sidoarjo</h3>
-              </div>
-            </div>
-            <ul class="clean-list">
-              <li>Merancang pembuatan buku Terjemah Perkata Juz 30 &amp; 29</li>
-              <li>Membina hafalan dan pemahaman Al-Qur'an</li>
-              <li>Koordinator Tahfidz dan Pengajar Al-Islam</li>
-            </ul>
-          </article>
-
-          <article class="card glow-card exp-card exp-card-tech reveal">
-            <div class="exp-top">
-              <div class="icon-box icon-box-accent">
-                <iconify-icon icon="solar:cpu-bolt-bold-duotone" width="24" height="24"></iconify-icon>
-              </div>
-              <div>
-                <span class="exp-tag exp-tag-tech">Teknologi &amp; AI</span>
-                <h3>AI Training Project</h3>
-              </div>
-            </div>
-            <ul class="clean-list">
-              <li>
-                <iconify-icon icon="solar:microphone-3-bold-duotone" width="16" height="16"></iconify-icon>
-                <span>Voice Recording — Pila8, Aligneer, Withspout</span>
-              </li>
-              <li>
-                <iconify-icon icon="solar:programming-bold-duotone" width="16" height="16"></iconify-icon>
-                <span>Data Annotation — Data Annotation</span>
-              </li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kemampuan -->
-    <section id="kemampuan" class="section section-tinted">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">
-            <iconify-icon icon="solar:cpu-bolt-bold-duotone" width="16" height="16"></iconify-icon>
-            Keahlian
-          </span>
-          <h2 class="section-title">Kemampuan</h2>
-        </div>
-
-        <div class="skills-grid">
-          <article class="card glow-card skill-card reveal">
+        <div class="quick-grid">
+          <a href="tentang.html" class="card glow-card quick-card reveal">
             <div class="icon-box">
-              <iconify-icon icon="solar:chat-round-dots-bold-duotone" width="24" height="24"></iconify-icon>
+              <iconify-icon icon="solar:user-rounded-bold-duotone" width="24" height="24"></iconify-icon>
             </div>
             <div>
-              <h3>Bahasa Indonesia &amp; Arab</h3>
-              <p>Aktif berkomunikasi secara lisan maupun tulisan dalam bahasa Indonesia dan Arab.</p>
+              <h3>Tentang</h3>
+              <p>Profil singkat, latar belakang pengajaran, dan data diri lengkap.</p>
             </div>
-          </article>
-
-          <article class="card glow-card skill-card reveal">
-            <div class="icon-box">
-              <iconify-icon icon="solar:palette-bold-duotone" width="24" height="24"></iconify-icon>
-            </div>
-            <div>
-              <h3>Desain Grafis</h3>
-              <p>Mampu menggunakan software desain grafis untuk kebutuhan materi ajar dan visual kreatif.</p>
-            </div>
-          </article>
-
-          <article class="card glow-card skill-card reveal">
-            <div class="icon-box">
-              <iconify-icon icon="solar:video-frame-bold-duotone" width="24" height="24"></iconify-icon>
-            </div>
-            <div>
-              <h3>Editing Foto &amp; Video</h3>
-              <p>Mengolah konten foto dan video menjadi media pembelajaran yang modern dan menarik.</p>
-            </div>
-          </article>
-
-          <article class="card glow-card skill-card reveal">
-            <div class="icon-box">
-              <iconify-icon icon="solar:document-text-bold-duotone" width="24" height="24"></iconify-icon>
-            </div>
-            <div>
-              <h3>Microsoft Office</h3>
-              <p>Pengolahan dokumen, penyusunan buku, modul ajar, dan administrasi secara rapi.</p>
-            </div>
-          </article>
-
-          <article class="card glow-card skill-card reveal">
-            <div class="icon-box">
-              <iconify-icon icon="solar:microphone-3-bold-duotone" width="24" height="24"></iconify-icon>
-            </div>
-            <div>
-              <h3>Komunikasi &amp; Public Speaking</h3>
-              <p>Berpengalaman menyampaikan materi dengan jelas, komunikatif, dan interaktif.</p>
-            </div>
-          </article>
-
-          <article class="card glow-card skill-card reveal">
-            <div class="icon-box">
-              <iconify-icon icon="solar:laptop-minimalistic-bold-duotone" width="24" height="24"></iconify-icon>
-            </div>
-            <div>
-              <h3>Pengajaran &amp; Manajemen Pendidikan</h3>
-              <p>Koordinasi program tahfidz, pembinaan karakter, serta pengelolaan kelas efektif.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kontak & Sosial Media -->
-    <section id="kontak" class="section">
-      <div class="container">
-        <div class="card glow-card contact-panel reveal">
-          <div class="contact-intro">
-            <span class="section-eyebrow">
-              <iconify-icon icon="solar:letter-bold-duotone" width="16" height="16"></iconify-icon>
-              Mari Terhubung
+            <span class="quick-link-meta">
+              <span>Buka halaman</span>
+              <iconify-icon icon="solar:arrow-right-up-outline" width="16" height="16"></iconify-icon>
             </span>
-            <h2 class="section-title">Kontak &amp; Sosial Media</h2>
-            <p>
-              Terbuka untuk kolaborasi pendidikan, pembuatan materi kreatif,
-              maupun proyek berbasis teknologi. Silakan hubungi saya melalui kanal berikut.
-            </p>
-            <div class="contact-buttons">
-              <a href="https://wa.me/6285792412090" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                <iconify-icon icon="solar:phone-calling-bold-duotone" width="19" height="19"></iconify-icon>
-                <span>+62 857 9241 2090</span>
-              </a>
-              <a href="mailto:m.darulhudaalavif@gmail.com" class="btn btn-secondary">
-                <iconify-icon icon="solar:letter-bold-duotone" width="19" height="19"></iconify-icon>
-                <span>m.darulhudaalavif@gmail.com</span>
-              </a>
+          </a>
+
+          <a href="pendidikan.html" class="card glow-card quick-card reveal">
+            <div class="icon-box">
+              <iconify-icon icon="solar:square-academic-cap-bold-duotone" width="24" height="24"></iconify-icon>
             </div>
-          </div>
-
-          <div class="social-grid">
-            <a href="https://instagram.com/hudavif" target="_blank" rel="noopener noreferrer" class="social-tile">
-              <span class="icon-box icon-box-sm">
-                <iconify-icon icon="solar:link-round-linear" width="18" height="18"></iconify-icon>
-              </span>
-              <div>
-                <span class="social-label">Instagram</span>
-                <strong>@hudavif</strong>
-              </div>
-              <iconify-icon class="tile-arrow" icon="solar:arrow-right-up-outline" width="18" height="18"></iconify-icon>
-            </a>
-
-            <a href="https://seharikuliah.blogspot.com" target="_blank" rel="noopener noreferrer" class="social-tile">
-              <span class="icon-box icon-box-sm">
-                <iconify-icon icon="solar:global-linear" width="18" height="18"></iconify-icon>
-              </span>
-              <div>
-                <span class="social-label">Blog / Website</span>
-                <strong>seharikuliah.blogspot.com</strong>
-              </div>
-              <iconify-icon class="tile-arrow" icon="solar:arrow-right-up-outline" width="18" height="18"></iconify-icon>
-            </a>
-
-            <div class="social-tile social-tile-static">
-              <span class="icon-box icon-box-sm">
-                <iconify-icon icon="solar:user-rounded-bold-duotone" width="18" height="18"></iconify-icon>
-              </span>
-              <div>
-                <span class="social-label">LinkedIn</span>
-                <strong>Darul alavif</strong>
-              </div>
+            <div>
+              <h3>Pendidikan</h3>
+              <p>Riwayat pendidikan formal mulai MI hingga S1 serta pondok pesantren.</p>
             </div>
+            <span class="quick-link-meta">
+              <span>Buka halaman</span>
+              <iconify-icon icon="solar:arrow-right-up-outline" width="16" height="16"></iconify-icon>
+            </span>
+          </a>
 
-            <a href="https://github.com/hudavif" target="_blank" rel="noopener noreferrer" class="social-tile">
-              <span class="icon-box icon-box-sm">
-                <iconify-icon icon="solar:code-circle-bold-duotone" width="18" height="18"></iconify-icon>
-              </span>
-              <div>
-                <span class="social-label">GitHub</span>
-                <strong>github.com/hudavif</strong>
-              </div>
-              <iconify-icon class="tile-arrow" icon="solar:arrow-right-up-outline" width="18" height="18"></iconify-icon>
-            </a>
-          </div>
+          <a href="pengalaman.html" class="card glow-card quick-card reveal">
+            <div class="icon-box">
+              <iconify-icon icon="solar:case-round-bold-duotone" width="24" height="24"></iconify-icon>
+            </div>
+            <div>
+              <h3>Pengalaman</h3>
+              <p>Madrasah Diniyah, SMP &amp; SMA Raudlatul Jannah, serta AI Training Project.</p>
+            </div>
+            <span class="quick-link-meta">
+              <span>Buka halaman</span>
+              <iconify-icon icon="solar:arrow-right-up-outline" width="16" height="16"></iconify-icon>
+            </span>
+          </a>
+
+          <a href="kemampuan.html" class="card glow-card quick-card reveal">
+            <div class="icon-box">
+              <iconify-icon icon="solar:cpu-bolt-bold-duotone" width="24" height="24"></iconify-icon>
+            </div>
+            <div>
+              <h3>Kemampuan</h3>
+              <p>Bahasa, desain grafis, editing media, Ms. Office, dan manajemen pendidikan.</p>
+            </div>
+            <span class="quick-link-meta">
+              <span>Buka halaman</span>
+              <iconify-icon icon="solar:arrow-right-up-outline" width="16" height="16"></iconify-icon>
+            </span>
+          </a>
+
+          <a href="kontak.html" class="card glow-card quick-card reveal">
+            <div class="icon-box icon-box-accent">
+              <iconify-icon icon="solar:letter-bold-duotone" width="24" height="24"></iconify-icon>
+            </div>
+            <div>
+              <h3>Kontak</h3>
+              <p>WhatsApp, email, Instagram, blog, LinkedIn, dan GitHub.</p>
+            </div>
+            <span class="quick-link-meta">
+              <span>Buka halaman</span>
+              <iconify-icon icon="solar:arrow-right-up-outline" width="16" height="16"></iconify-icon>
+            </span>
+          </a>
         </div>
       </div>
     </section>
@@ -576,15 +267,7 @@
 
   <!-- Floating Chat Button & Animated WhatsApp Modal -->
   <div id="chat-backdrop" class="chat-backdrop" aria-hidden="true"></div>
-
-  <div
-    id="chat-modal"
-    class="chat-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="chat-modal-title"
-    aria-hidden="true"
-  >
+  <div id="chat-modal" class="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chat-modal-title" aria-hidden="true">
     <div class="chat-modal-header">
       <div class="chat-profile">
         <div class="chat-avatar-wrap">
@@ -602,41 +285,22 @@
     </div>
 
     <form id="chat-form" class="chat-form" novalidate>
-      <p class="chat-greeting">
-        Silakan isi nama dan pesan Anda, nanti akan langsung diarahkan ke WhatsApp.
-      </p>
-
+      <p class="chat-greeting">Silakan isi nama dan pesan Anda, nanti akan langsung diarahkan ke WhatsApp.</p>
       <div class="chat-field">
         <label for="chat-name">
           <iconify-icon icon="solar:user-rounded-bold-duotone" width="15" height="15"></iconify-icon>
           <span>Nama</span>
         </label>
-        <input
-          type="text"
-          id="chat-name"
-          name="name"
-          placeholder="Masukkan nama Anda"
-          autocomplete="name"
-          required
-        />
+        <input type="text" id="chat-name" name="name" placeholder="Masukkan nama Anda" autocomplete="name" required />
       </div>
-
       <div class="chat-field">
         <label for="chat-message">
           <iconify-icon icon="solar:chat-round-dots-bold-duotone" width="15" height="15"></iconify-icon>
           <span>Pesan</span>
         </label>
-        <textarea
-          id="chat-message"
-          name="message"
-          rows="4"
-          placeholder="Tulis pesan atau keperluan Anda..."
-          required
-        ></textarea>
+        <textarea id="chat-message" name="message" rows="4" placeholder="Tulis pesan atau keperluan Anda..." required></textarea>
       </div>
-
       <p id="chat-feedback" class="chat-feedback" role="status" aria-live="polite"></p>
-
       <button type="submit" class="btn btn-primary chat-submit">
         <iconify-icon icon="solar:plain-2-bold-duotone" width="19" height="19"></iconify-icon>
         <span>Kirim ke WhatsApp</span>
@@ -644,280 +308,11 @@
     </form>
   </div>
 
-  <button
-    type="button"
-    id="chat-fab"
-    class="chat-fab"
-    aria-label="Buka chat WhatsApp"
-    aria-expanded="false"
-    aria-controls="chat-modal"
-  >
+  <button type="button" id="chat-fab" class="chat-fab" aria-label="Buka chat WhatsApp" aria-expanded="false" aria-controls="chat-modal">
     <iconify-icon class="fab-icon-chat" icon="solar:chat-round-dots-bold-duotone" width="25" height="25"></iconify-icon>
     <iconify-icon class="fab-icon-close" icon="solar:close-circle-linear" width="25" height="25"></iconify-icon>
     <span class="fab-label">Chat</span>
     <span class="fab-online-dot" aria-hidden="true"></span>
   </button>
-
-  <script>
-    // Theme toggle (Light / Dark) with persistence
-    const themeToggle = document.querySelector(".theme-toggle");
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-
-    const applyTheme = (theme) => {
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("theme", theme);
-      const isLight = theme === "light";
-      if (themeToggle) {
-        themeToggle.setAttribute("aria-pressed", String(isLight));
-        themeToggle.setAttribute(
-          "aria-label",
-          isLight ? "Beralih ke mode gelap" : "Beralih ke mode terang"
-        );
-      }
-      if (themeMeta) {
-        themeMeta.setAttribute("content", isLight ? "#f7f1e8" : "#18100b");
-      }
-    };
-
-    if (themeToggle) {
-      const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
-      applyTheme(currentTheme);
-
-      themeToggle.addEventListener("click", () => {
-        const active = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-        applyTheme(active);
-      });
-    }
-
-    // Mobile menu toggle
-    const menuToggle = document.querySelector(".menu-toggle");
-    const mainNav = document.querySelector("#main-nav");
-
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener("click", () => {
-        const isOpen = mainNav.classList.toggle("is-open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.setAttribute(
-          "aria-label",
-          isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
-        );
-      });
-
-      mainNav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mainNav.classList.remove("is-open");
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.setAttribute("aria-label", "Buka menu navigasi");
-        });
-      });
-    }
-
-    // Cursor-reactive tech spotlight on cards
-    const glowCards = document.querySelectorAll(".glow-card");
-    const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-    if (supportsHover) {
-      glowCards.forEach((card) => {
-        card.addEventListener("pointermove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty("--mx", `${x}px`);
-          card.style.setProperty("--my", `${y}px`);
-        });
-      });
-    }
-
-    // Skeleton loading 1:1 + Top progress bar synced
-    const mainEl = document.querySelector("main");
-    const revealItems = document.querySelectorAll(".reveal");
-    const topProgress = document.querySelector("#top-progress");
-    const topProgressBar = document.querySelector("#top-progress-bar");
-
-    let progressValue = 8;
-    const setProgress = (value) => {
-      progressValue = Math.min(100, Math.max(progressValue, value));
-      if (topProgressBar) {
-        topProgressBar.style.width = `${progressValue}%`;
-      }
-    };
-
-    setProgress(16);
-    const progressTimer = window.setInterval(() => {
-      if (progressValue < 88) {
-        const step = progressValue < 50 ? 12 : progressValue < 75 ? 6 : 2;
-        setProgress(progressValue + step);
-      }
-    }, 110);
-
-    const startScrollReveal = () => {
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
-        );
-
-        revealItems.forEach((item) => observer.observe(item));
-      } else {
-        revealItems.forEach((item) => item.classList.add("is-visible"));
-      }
-    };
-
-    let isScrollTracking = false;
-    let scrollTicking = false;
-
-    const updateScrollProgress = () => {
-      if (!isScrollTracking || !topProgressBar || !topProgress) return;
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
-      const percent = ratio * 100;
-      topProgressBar.style.width = `${percent.toFixed(2)}%`;
-      topProgress.classList.toggle("is-empty", percent < 0.2);
-    };
-
-    const onScrollOrResize = () => {
-      if (!isScrollTracking || scrollTicking) return;
-      scrollTicking = true;
-      window.requestAnimationFrame(() => {
-        updateScrollProgress();
-        scrollTicking = false;
-      });
-    };
-
-    window.addEventListener("scroll", onScrollOrResize, { passive: true });
-    window.addEventListener("resize", onScrollOrResize, { passive: true });
-
-    const finishSkeleton = (() => {
-      let done = false;
-      return () => {
-        if (done) return;
-        done = true;
-        window.clearInterval(progressTimer);
-        setProgress(100);
-        document.body.classList.remove("is-loading");
-        document.body.classList.add("skeleton-done");
-        if (mainEl) mainEl.setAttribute("aria-busy", "false");
-        startScrollReveal();
-
-        // Transition smoothly from loading bar into scroll-progress bar
-        window.setTimeout(() => {
-          isScrollTracking = true;
-          if (topProgress) topProgress.classList.add("is-scroll-mode");
-          updateScrollProgress();
-        }, 280);
-      };
-    })();
-
-    const minSkeletonMs = 950;
-    const loadStart = performance.now();
-
-    const scheduleFinish = () => {
-      const elapsed = performance.now() - loadStart;
-      const remaining = Math.max(0, minSkeletonMs - elapsed);
-      window.setTimeout(finishSkeleton, remaining);
-    };
-
-    if (document.readyState === "complete") {
-      scheduleFinish();
-    } else {
-      window.addEventListener("load", scheduleFinish, { once: true });
-      // Safety fallback in case external CDN/assets take too long
-      window.setTimeout(finishSkeleton, 1800);
-    }
-
-    // Floating WhatsApp Chat Modal
-    const chatFab = document.querySelector("#chat-fab");
-    const chatModal = document.querySelector("#chat-modal");
-    const chatBackdrop = document.querySelector("#chat-backdrop");
-    const chatClose = document.querySelector("#chat-close");
-    const chatForm = document.querySelector("#chat-form");
-    const chatNameInput = document.querySelector("#chat-name");
-    const chatMessageInput = document.querySelector("#chat-message");
-    const chatFeedback = document.querySelector("#chat-feedback");
-    const waNumber = "6285792412090";
-
-    const setChatOpen = (open) => {
-      if (!chatFab || !chatModal || !chatBackdrop) return;
-      chatModal.classList.toggle("is-open", open);
-      chatBackdrop.classList.toggle("is-open", open);
-      chatFab.classList.toggle("is-open", open);
-      chatFab.setAttribute("aria-expanded", String(open));
-      chatFab.setAttribute(
-        "aria-label",
-        open ? "Tutup chat WhatsApp" : "Buka chat WhatsApp"
-      );
-      chatModal.setAttribute("aria-hidden", String(!open));
-      chatBackdrop.setAttribute("aria-hidden", String(!open));
-
-      if (open && chatNameInput) {
-        if (chatFeedback) {
-          chatFeedback.textContent = "";
-          chatFeedback.className = "chat-feedback";
-        }
-        window.setTimeout(() => chatNameInput.focus(), 180);
-      }
-    };
-
-    if (chatFab) {
-      chatFab.addEventListener("click", () => {
-        const isOpen = chatModal ? chatModal.classList.contains("is-open") : false;
-        setChatOpen(!isOpen);
-      });
-    }
-
-    if (chatClose) {
-      chatClose.addEventListener("click", () => setChatOpen(false));
-    }
-
-    if (chatBackdrop) {
-      chatBackdrop.addEventListener("click", () => setChatOpen(false));
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && chatModal && chatModal.classList.contains("is-open")) {
-        setChatOpen(false);
-      }
-    });
-
-    if (chatForm && chatNameInput && chatMessageInput && chatFeedback) {
-      chatForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = chatNameInput.value.trim();
-        const message = chatMessageInput.value.trim();
-
-        if (!name || !message) {
-          chatFeedback.textContent = "Mohon lengkapi nama dan pesan terlebih dahulu.";
-          chatFeedback.className = "chat-feedback is-error";
-          if (!name) {
-            chatNameInput.focus();
-          } else {
-            chatMessageInput.focus();
-          }
-          return;
-        }
-
-        const text = `Assalamu'alaikum, saya *${name}*.\n\n${message}`;
-        const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
-
-        chatFeedback.textContent = "Mengalihkan ke WhatsApp...";
-        chatFeedback.className = "chat-feedback is-success";
-
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-
-        window.setTimeout(() => {
-          chatForm.reset();
-          setChatOpen(false);
-        }, 650);
-      });
-    }
-  </script>
 </body>
 </html>
