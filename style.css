@@ -569,7 +569,7 @@ iconify-icon {
   position: absolute;
   top: 100%;
   right: 0;
-  min-width: 248px;
+  min-width: 274px;
   padding-top: 0.55rem; /* Hover bridge so cursor won't drop menu */
   opacity: 0;
   visibility: hidden;
