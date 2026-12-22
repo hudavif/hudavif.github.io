@@ -600,13 +600,24 @@
 
   if (supportsHover) {
     glowCards.forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--mx", `${x}px`);
-        card.style.setProperty("--my", `${y}px`);
-      });
+      let rafId = 0;
+      let lastX = 0;
+      let lastY = 0;
+      card.addEventListener(
+        "pointermove",
+        (e) => {
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (rafId) return;
+          rafId = window.requestAnimationFrame(() => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--mx", `${lastX - rect.left}px`);
+            card.style.setProperty("--my", `${lastY - rect.top}px`);
+            rafId = 0;
+          });
+        },
+        { passive: true }
+      );
     });
   }
 
@@ -695,15 +706,15 @@
         isScrollTracking = true;
         if (topProgress) topProgress.classList.add("is-scroll-mode");
         updateScrollProgress();
-      }, 260);
+      }, 120);
 
       if (typeof openSalamOnReady === "function") {
-        window.setTimeout(openSalamOnReady, 220);
+        window.setTimeout(openSalamOnReady, 150);
       }
     };
   })();
 
-  const minSkeletonMs = 650;
+  const minSkeletonMs = 80;
   const loadStart = performance.now();
 
   const scheduleFinish = () => {
@@ -712,11 +723,11 @@
     window.setTimeout(finishSkeleton, remaining);
   };
 
-  if (document.readyState === "complete") {
+  if (document.readyState !== "loading") {
     scheduleFinish();
   } else {
-    window.addEventListener("load", scheduleFinish, { once: true });
-    window.setTimeout(finishSkeleton, 1600);
+    document.addEventListener("DOMContentLoaded", scheduleFinish, { once: true });
+    window.setTimeout(finishSkeleton, 450);
   }
 
   // 5. Floating WhatsApp Chat Modal

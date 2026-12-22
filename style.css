@@ -264,6 +264,7 @@ iconify-icon {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  contain: layout style paint;
 }
 
 .tech-grid {
@@ -1079,6 +1080,8 @@ body.is-loading .nav-dropdown-toggle span {
    ========================================================= */
 .section {
   padding: clamp(2.75rem, 6vw, 4.5rem) 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
 }
 
 .section-tinted {
