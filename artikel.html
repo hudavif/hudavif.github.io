@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#18100b" />
+  <title>Artikel — M. Darul Huda Al Avif</title>
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const theme = saved === "light" || saved === "dark" ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", theme === "light" ? "#f7f1e8" : "#18100b");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js" defer></script>
+  <script src="articles.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <script>document.body.classList.add("is-loading");</script>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="tech-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="light-beam"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-text">Huda Avif<span>.</span></span>
+      </a>
+
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" aria-label="Beralih ke mode terang" aria-pressed="false" title="Ganti tema Light / Dark">
+          <iconify-icon class="icon-sun" icon="solar:sun-2-bold-duotone" width="20" height="20"></iconify-icon>
+          <iconify-icon class="icon-moon" icon="solar:moon-stars-bold-duotone" width="20" height="20"></iconify-icon>
+        </button>
+        <button type="button" class="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="main-nav">
+          <iconify-icon class="icon-open" icon="solar:hamburger-menu-linear" width="22" height="22"></iconify-icon>
+          <iconify-icon class="icon-close" icon="solar:close-circle-linear" width="22" height="22"></iconify-icon>
+        </button>
+      </div>
+
+      <nav id="main-nav" class="nav" aria-label="Navigasi utama">
+        <a href="tentang.html">
+          <iconify-icon icon="solar:user-rounded-linear" width="17" height="17"></iconify-icon>
+          <span>Tentang</span>
+        </a>
+        <a href="pendidikan.html">
+          <iconify-icon icon="solar:square-academic-cap-bold-duotone" width="17" height="17"></iconify-icon>
+          <span>Pendidikan</span>
+        </a>
+        <a href="pengalaman.html">
+          <iconify-icon icon="solar:case-round-bold-duotone" width="17" height="17"></iconify-icon>
+          <span>Pengalaman</span>
+        </a>
+        <a href="kemampuan.html">
+          <iconify-icon icon="solar:cpu-bolt-bold-duotone" width="17" height="17"></iconify-icon>
+          <span>Kemampuan</span>
+        </a>
+        <div class="nav-dropdown">
+          <button
+            type="button"
+            class="nav-dropdown-toggle"
+            aria-expanded="false"
+            aria-controls="submenu-layanan"
+          >
+            <iconify-icon icon="solar:tag-price-bold-duotone" width="17" height="17"></iconify-icon>
+            <span>Layanan</span>
+            <iconify-icon class="nav-dropdown-chevron" icon="solar:alt-arrow-down-linear" width="15" height="15"></iconify-icon>
+          </button>
+          <div id="submenu-layanan" class="nav-submenu" role="menu">
+            <div class="nav-submenu-inner">
+              <a href="layanan.html" class="nav-submenu-link" role="menuitem">
+                <iconify-icon icon="solar:bill-list-bold-duotone" width="18" height="18"></iconify-icon>
+                <div>
+                  <strong>Semua Layanan</strong>
+                  <small>Ringkasan &amp; pilihan jasa</small>
+                </div>
+              </a>
+              <a href="video-animasi.html" class="nav-submenu-link" role="menuitem">
+                <iconify-icon icon="solar:video-frame-bold-duotone" width="18" height="18"></iconify-icon>
+                <div>
+                  <strong>Editing Video Animasi</strong>
+                  <small>3 paket · mulai Rp 150rb</small>
+                </div>
+              </a>
+              <a href="terjemah-arab.html" class="nav-submenu-link" role="menuitem">
+                <iconify-icon icon="solar:book-bookmark-bold-duotone" width="18" height="18"></iconify-icon>
+                <div>
+                  <strong>Terjemah Arab – Indonesia</strong>
+                  <small>3 paket · mulai Rp 50rb/hal</small>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="artikel.html" class="is-active" aria-current="page">
+          <iconify-icon icon="solar:document-text-bold-duotone" width="17" height="17"></iconify-icon>
+          <span>Artikel</span>
+        </a>
+        <a href="kontak.html" class="nav-cta">
+          <iconify-icon icon="solar:letter-linear" width="17" height="17"></iconify-icon>
+          <span>Kontak</span>
+        </a>
+      </nav>
+    </div>
+    <div id="top-progress" class="top-progress" aria-hidden="true">
+      <div id="top-progress-bar" class="top-progress-bar"></div>
+    </div>
+  </header>
+
+  <main aria-busy="true">
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>/</span>
+          <span>Artikel</span>
+        </div>
+        <h1 class="page-title">Catatan &amp; <span class="text-gradient">Artikel</span></h1>
+        <p class="page-subtitle">
+          Tulisan seputar pendidikan Islam, metode tahfidz &amp; tarjim, editing video animasi,
+          penerjemahan Arab – Indonesia, serta pemanfaatan teknologi &amp; AI.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <!-- Toolbar: Search & Category Filters -->
+        <div class="article-toolbar reveal">
+          <div class="search-box">
+            <iconify-icon icon="solar:magnifer-linear" width="18" height="18"></iconify-icon>
+            <input
+              type="search"
+              id="article-search"
+              placeholder="Cari judul, topik, atau kata kunci..."
+              aria-label="Cari artikel"
+            />
+          </div>
+          <div id="article-filters" class="filter-pills" role="group" aria-label="Filter kategori artikel">
+            <button type="button" class="filter-pill is-active" data-category="Semua">Semua</button>
+          </div>
+        </div>
+
+        <!-- Article Count Meta -->
+        <p id="article-count" class="article-count reveal" aria-live="polite"></p>
+
+        <!-- Articles List Grid (populated from articles.js) -->
+        <div id="article-list" class="articles-grid"></div>
+
+        <!-- Empty State -->
+        <div id="article-empty" class="card glow-card article-empty" hidden>
+          <div class="icon-box">
+            <iconify-icon icon="solar:magnifer-linear" width="24" height="24"></iconify-icon>
+          </div>
+          <h3>Artikel tidak ditemukan</h3>
+          <p>Coba gunakan kata kunci lain atau pilih kategori <strong>Semua</strong>.</p>
+          <button type="button" id="article-reset" class="btn btn-secondary">Tampilkan Semua Artikel</button>
+        </div>
+
+        <nav class="page-pager reveal" aria-label="Navigasi antar halaman">
+          <a href="layanan.html" class="pager-link">
+            <iconify-icon icon="solar:arrow-left-linear" width="20" height="20"></iconify-icon>
+            <div>
+              <small>Sebelumnya</small>
+              <strong>Layanan</strong>
+            </div>
+          </a>
+          <a href="kontak.html" class="pager-link pager-next">
+            <div>
+              <small>Selanjutnya</small>
+              <strong>Kontak</strong>
+            </div>
+            <iconify-icon icon="solar:arrow-right-linear" width="20" height="20"></iconify-icon>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrapper">
+      <p>© 2026 M. Darul Huda Al Avif</p>
+      <p class="footer-note">
+        <iconify-icon icon="solar:map-point-bold-duotone" width="15" height="15"></iconify-icon>
+        <span>Banjaragung Bareng Jombang</span>
+      </p>
+    </div>
+  </footer>
+
+  <div id="chat-backdrop" class="chat-backdrop" aria-hidden="true"></div>
+  <div id="chat-modal" class="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chat-modal-title" aria-hidden="true">
+    <div class="chat-modal-header">
+      <div class="chat-profile">
+        <div class="chat-avatar-wrap">
+          <img src="profile.png" alt="M. Darul Huda Al Avif" class="chat-avatar" width="40" height="40" />
+          <span class="chat-online-dot" aria-hidden="true"></span>
+        </div>
+        <div>
+          <h3 id="chat-modal-title">M. Darul Huda Al Avif</h3>
+          <p>Terhubung langsung ke WhatsApp</p>
+        </div>
+      </div>
+      <button type="button" id="chat-close" class="chat-close-btn" aria-label="Tutup form chat">
+        <iconify-icon icon="solar:close-circle-linear" width="22" height="22"></iconify-icon>
+      </button>
+    </div>
+
+    <form id="chat-form" class="chat-form" novalidate>
+      <p class="chat-greeting">Silakan isi nama dan pesan Anda, nanti akan langsung diarahkan ke WhatsApp.</p>
+      <div class="chat-field">
+        <label for="chat-name">
+          <iconify-icon icon="solar:user-rounded-bold-duotone" width="15" height="15"></iconify-icon>
+          <span>Nama</span>
+        </label>
+        <input type="text" id="chat-name" name="name" placeholder="Masukkan nama Anda" autocomplete="name" required />
+      </div>
+      <div class="chat-field">
+        <label for="chat-message">
+          <iconify-icon icon="solar:chat-round-dots-bold-duotone" width="15" height="15"></iconify-icon>
+          <span>Pesan</span>
+        </label>
+        <textarea id="chat-message" name="message" rows="4" placeholder="Tulis pesan atau keperluan Anda..." required></textarea>
+      </div>
+      <p id="chat-feedback" class="chat-feedback" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn-primary chat-submit">
+        <iconify-icon icon="solar:plain-2-bold-duotone" width="19" height="19"></iconify-icon>
+        <span>Kirim ke WhatsApp</span>
+      </button>
+    </form>
+  </div>
+
+  <button type="button" id="chat-fab" class="chat-fab" aria-label="Buka chat WhatsApp" aria-expanded="false" aria-controls="chat-modal">
+    <iconify-icon class="fab-icon-chat" icon="mdi:whatsapp" width="24" height="24"></iconify-icon>
+    <iconify-icon class="fab-icon-close" icon="solar:close-circle-linear" width="24" height="24"></iconify-icon>
+    <span class="fab-label">Pesan Disini</span>
+    <span class="fab-online-dot" aria-hidden="true"></span>
+  </button>
+</body>
+</html>

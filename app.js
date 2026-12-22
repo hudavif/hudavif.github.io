@@ -200,6 +200,400 @@
     tableCard.parentNode.insertBefore(mobileContainer, tableCard.nextSibling);
   });
 
+  // 2.6 Build Article List, Search/Filter, Latest Preview & Article Detail
+  const articles = Array.isArray(window.ARTICLES) ? window.ARTICLES : [];
+
+  const createArticleCard = (article) => {
+    const link = document.createElement("a");
+    link.href = `detail-artikel.html?slug=${encodeURIComponent(article.slug)}`;
+    link.className = "card glow-card article-card reveal";
+
+    const cover = document.createElement("div");
+    cover.className = `article-card-cover ${article.accent || "accent-warm"}`;
+    cover.setAttribute("aria-hidden", "true");
+
+    const grid = document.createElement("div");
+    grid.className = "article-cover-grid";
+    cover.appendChild(grid);
+
+    const icon = document.createElement("iconify-icon");
+    icon.setAttribute("icon", article.icon || "solar:document-text-bold-duotone");
+    icon.setAttribute("width", "40");
+    icon.setAttribute("height", "40");
+    cover.appendChild(icon);
+
+    const badge = document.createElement("span");
+    badge.className = "article-cat-badge";
+    badge.textContent = article.category;
+    cover.appendChild(badge);
+
+    const body = document.createElement("div");
+    body.className = "article-card-body";
+
+    const meta = document.createElement("div");
+    meta.className = "article-card-meta";
+
+    const dateSpan = document.createElement("span");
+    const dateIcon = document.createElement("iconify-icon");
+    dateIcon.setAttribute("icon", "solar:calendar-bold-duotone");
+    dateIcon.setAttribute("width", "14");
+    dateIcon.setAttribute("height", "14");
+    dateSpan.appendChild(dateIcon);
+    const dateText = document.createElement("span");
+    dateText.textContent = article.date;
+    dateSpan.appendChild(dateText);
+
+    const timeSpan = document.createElement("span");
+    const timeIcon = document.createElement("iconify-icon");
+    timeIcon.setAttribute("icon", "solar:clock-circle-bold-duotone");
+    timeIcon.setAttribute("width", "14");
+    timeIcon.setAttribute("height", "14");
+    timeSpan.appendChild(timeIcon);
+    const timeText = document.createElement("span");
+    timeText.textContent = article.readTime;
+    timeSpan.appendChild(timeText);
+
+    meta.appendChild(dateSpan);
+    meta.appendChild(timeSpan);
+
+    const title = document.createElement("h3");
+    title.className = "article-card-title";
+    title.textContent = article.title;
+
+    const excerpt = document.createElement("p");
+    excerpt.className = "article-card-excerpt";
+    excerpt.textContent = article.excerpt;
+
+    const readMore = document.createElement("span");
+    readMore.className = "quick-link-meta article-read-more";
+    const readLabel = document.createElement("span");
+    readLabel.textContent = "Baca selengkapnya";
+    const readArrow = document.createElement("iconify-icon");
+    readArrow.setAttribute("icon", "solar:arrow-right-up-outline");
+    readArrow.setAttribute("width", "16");
+    readArrow.setAttribute("height", "16");
+    readMore.appendChild(readLabel);
+    readMore.appendChild(readArrow);
+
+    body.appendChild(meta);
+    body.appendChild(title);
+    body.appendChild(excerpt);
+    body.appendChild(readMore);
+
+    link.appendChild(cover);
+    link.appendChild(body);
+    return link;
+  };
+
+  // Attach cursor spotlight helper for dynamically inserted cards
+  const bindGlowCard = (card) => {
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!canHover) return;
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  };
+
+  // A. Latest Articles Preview (index.html)
+  const latestContainer = document.querySelector("[data-latest-articles]");
+  if (latestContainer && articles.length > 0) {
+    const limit = parseInt(latestContainer.getAttribute("data-latest-articles"), 10) || 2;
+    articles.slice(0, limit).forEach((article) => {
+      const card = createArticleCard(article);
+      latestContainer.appendChild(card);
+    });
+  }
+
+  // B. Full Articles List Page (artikel.html)
+  const articleListEl = document.querySelector("#article-list");
+  if (articleListEl && articles.length > 0) {
+    const filterWrap = document.querySelector("#article-filters");
+    const searchInput = document.querySelector("#article-search");
+    const countEl = document.querySelector("#article-count");
+    const emptyEl = document.querySelector("#article-empty");
+    const resetBtn = document.querySelector("#article-reset");
+
+    let activeCategory = "Semua";
+    let searchQuery = "";
+
+    // Build unique category filter pills
+    const categories = Array.from(new Set(articles.map((a) => a.category)));
+    if (filterWrap) {
+      categories.forEach((cat) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "filter-pill";
+        pill.setAttribute("data-category", cat);
+        pill.textContent = cat;
+        filterWrap.appendChild(pill);
+      });
+    }
+
+    const renderArticles = (markVisibleNow) => {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = articles.filter((a) => {
+        const catMatch = activeCategory === "Semua" || a.category === activeCategory;
+        if (!catMatch) return false;
+        if (!q) return true;
+        const haystack = [a.title, a.excerpt, a.category, ...(a.tags || [])].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      articleListEl.innerHTML = "";
+      if (countEl) {
+        countEl.textContent = `Menampilkan ${filtered.length} dari ${articles.length} artikel`;
+      }
+
+      if (filtered.length === 0) {
+        if (emptyEl) emptyEl.hidden = false;
+        articleListEl.hidden = true;
+        return;
+      }
+
+      if (emptyEl) emptyEl.hidden = true;
+      articleListEl.hidden = false;
+
+      filtered.forEach((article) => {
+        const card = createArticleCard(article);
+        if (markVisibleNow) card.classList.add("is-visible");
+        bindGlowCard(card);
+        articleListEl.appendChild(card);
+      });
+    };
+
+    renderArticles(false);
+
+    if (filterWrap) {
+      filterWrap.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-pill");
+        if (!btn) return;
+        activeCategory = btn.getAttribute("data-category") || "Semua";
+        filterWrap.querySelectorAll(".filter-pill").forEach((p) => {
+          p.classList.toggle("is-active", p === btn);
+        });
+        renderArticles(true);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        renderArticles(true);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        activeCategory = "Semua";
+        searchQuery = "";
+        if (searchInput) searchInput.value = "";
+        if (filterWrap) {
+          filterWrap.querySelectorAll(".filter-pill").forEach((p) => {
+            p.classList.toggle("is-active", p.getAttribute("data-category") === "Semua");
+          });
+        }
+        renderArticles(true);
+      });
+    }
+  }
+
+  // C. Article Detail Page (detail-artikel.html)
+  const detailWrap = document.querySelector("#detail-article-wrap");
+  if (detailWrap && articles.length > 0) {
+    const params = new URLSearchParams(window.location.search);
+    const requestedSlug = params.get("slug");
+    const currentIndex = requestedSlug
+      ? articles.findIndex((a) => a.slug === requestedSlug)
+      : 0;
+
+    const notFoundEl = document.querySelector("#detail-not-found");
+    const heroSection = document.querySelector(".article-detail-hero");
+    const authorCard = document.querySelector("#detail-author-card");
+    const pagerEl = document.querySelector("#detail-pager");
+    const relatedSection = document.querySelector("#detail-related-section");
+    const relatedContainer = document.querySelector("#detail-related");
+
+    if (currentIndex === -1) {
+      detailWrap.hidden = true;
+      if (heroSection) heroSection.hidden = true;
+      if (authorCard) authorCard.hidden = true;
+      if (pagerEl) pagerEl.hidden = true;
+      if (relatedSection) relatedSection.hidden = true;
+      if (notFoundEl) notFoundEl.hidden = false;
+      document.title = "Artikel Tidak Ditemukan — M. Darul Huda Al Avif";
+    } else {
+      const article = articles[currentIndex];
+      document.title = `${article.title} — M. Darul Huda Al Avif`;
+
+      const breadcrumbEl = document.querySelector("#detail-breadcrumb");
+      const categoryEl = document.querySelector("#detail-category");
+      const titleEl = document.querySelector("#detail-title");
+      const dateEl = document.querySelector("#detail-date");
+      const readTimeEl = document.querySelector("#detail-read-time");
+      const coverEl = document.querySelector("#detail-cover");
+      const coverIconEl = document.querySelector("#detail-cover-icon");
+      const bodyEl = document.querySelector("#detail-body");
+      const tagsEl = document.querySelector("#detail-tags");
+      const shareWaEl = document.querySelector("#share-wa-link");
+      const copyBtn = document.querySelector("#copy-link-btn");
+      const copyFeedback = document.querySelector("#copy-feedback");
+
+      if (breadcrumbEl) breadcrumbEl.textContent = article.category;
+      if (categoryEl) categoryEl.textContent = article.category;
+      if (titleEl) titleEl.textContent = article.title;
+      if (dateEl) dateEl.textContent = article.date;
+      if (readTimeEl) readTimeEl.textContent = article.readTime;
+      if (coverEl) coverEl.className = `article-detail-cover ${article.accent || "accent-warm"}`;
+      if (coverIconEl) coverIconEl.setAttribute("icon", article.icon || "solar:document-text-bold-duotone");
+
+      if (bodyEl) {
+        bodyEl.innerHTML = "";
+        (article.content || []).forEach((block) => {
+          if (block.type === "p") {
+            const p = document.createElement("p");
+            p.textContent = block.text;
+            bodyEl.appendChild(p);
+          } else if (block.type === "h2") {
+            const h2 = document.createElement("h2");
+            h2.textContent = block.text;
+            bodyEl.appendChild(h2);
+          } else if (block.type === "ul" && Array.isArray(block.items)) {
+            const ul = document.createElement("ul");
+            block.items.forEach((itemText) => {
+              const li = document.createElement("li");
+              li.textContent = itemText;
+              ul.appendChild(li);
+            });
+            bodyEl.appendChild(ul);
+          } else if (block.type === "quote") {
+            const bq = document.createElement("blockquote");
+            bq.textContent = block.text;
+            bodyEl.appendChild(bq);
+          }
+        });
+      }
+
+      if (tagsEl && Array.isArray(article.tags)) {
+        tagsEl.innerHTML = "";
+        article.tags.forEach((tag) => {
+          const span = document.createElement("span");
+          span.className = "article-tag";
+          span.textContent = `#${tag}`;
+          tagsEl.appendChild(span);
+        });
+      }
+
+      if (shareWaEl) {
+        const shareText = `${article.title}\n${window.location.href}`;
+        shareWaEl.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      }
+
+      if (copyBtn && copyFeedback) {
+        copyBtn.addEventListener("click", async () => {
+          const url = window.location.href;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(url);
+            } else {
+              const temp = document.createElement("input");
+              temp.value = url;
+              document.body.appendChild(temp);
+              temp.select();
+              document.execCommand("copy");
+              document.body.removeChild(temp);
+            }
+            copyFeedback.textContent = "Tautan artikel berhasil disalin.";
+            copyFeedback.className = "copy-feedback is-success";
+            window.setTimeout(() => {
+              copyFeedback.textContent = "";
+              copyFeedback.className = "copy-feedback";
+            }, 2600);
+          } catch (err) {
+            copyFeedback.textContent = "Tidak dapat menyalin otomatis. Salin dari bilah alamat browser.";
+            copyFeedback.className = "copy-feedback is-error";
+          }
+        });
+      }
+
+      // Prev / Next pager
+      if (pagerEl) {
+        pagerEl.innerHTML = "";
+        const prevArticle = articles[currentIndex - 1];
+        const nextArticle = articles[currentIndex + 1];
+
+        const makePagerLink = (href, smallLabel, strongLabel, iconName, isNext) => {
+          const a = document.createElement("a");
+          a.href = href;
+          a.className = isNext ? "pager-link pager-next" : "pager-link";
+          const icon = document.createElement("iconify-icon");
+          icon.setAttribute("icon", iconName);
+          icon.setAttribute("width", "20");
+          icon.setAttribute("height", "20");
+          const wrap = document.createElement("div");
+          const sm = document.createElement("small");
+          sm.textContent = smallLabel;
+          const st = document.createElement("strong");
+          st.textContent = strongLabel;
+          wrap.appendChild(sm);
+          wrap.appendChild(st);
+          if (isNext) {
+            a.appendChild(wrap);
+            a.appendChild(icon);
+          } else {
+            a.appendChild(icon);
+            a.appendChild(wrap);
+          }
+          return a;
+        };
+
+        if (prevArticle) {
+          pagerEl.appendChild(
+            makePagerLink(
+              `detail-artikel.html?slug=${encodeURIComponent(prevArticle.slug)}`,
+              "Artikel sebelumnya",
+              prevArticle.title,
+              "solar:arrow-left-linear",
+              false
+            )
+          );
+        } else {
+          pagerEl.appendChild(
+            makePagerLink("artikel.html", "Kembali ke", "Daftar Artikel", "solar:arrow-left-linear", false)
+          );
+        }
+
+        if (nextArticle) {
+          pagerEl.appendChild(
+            makePagerLink(
+              `detail-artikel.html?slug=${encodeURIComponent(nextArticle.slug)}`,
+              "Artikel selanjutnya",
+              nextArticle.title,
+              "solar:arrow-right-linear",
+              true
+            )
+          );
+        } else {
+          pagerEl.appendChild(
+            makePagerLink("artikel.html", "Lihat semua", "Daftar Artikel", "solar:arrow-right-linear", true)
+          );
+        }
+      }
+
+      // Related articles (2 other articles)
+      if (relatedContainer) {
+        relatedContainer.innerHTML = "";
+        articles
+          .filter((a) => a.slug !== article.slug)
+          .slice(0, 2)
+          .forEach((rel) => {
+            relatedContainer.appendChild(createArticleCard(rel));
+          });
+      }
+    }
+  }
+
   // 3. Cursor-reactive tech spotlight on cards
   const glowCards = document.querySelectorAll(".glow-card");
   const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
