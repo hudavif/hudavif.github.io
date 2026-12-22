@@ -87,6 +87,119 @@
     });
   }
 
+  // 2.5 Build 3 stacked mobile pricelist cards from each .price-table (single source of truth)
+  document.querySelectorAll(".price-table-card").forEach((tableCard) => {
+    const table = tableCard.querySelector(".price-table");
+    if (!table) return;
+
+    const headerCells = Array.from(table.querySelectorAll("thead th"));
+    const bodyRows = Array.from(table.querySelectorAll("tbody tr"));
+    if (headerCells.length < 2) return;
+
+    const mobileContainer = document.createElement("div");
+    mobileContainer.className = "price-cards-mobile";
+    mobileContainer.setAttribute("aria-label", table.getAttribute("aria-label") || "Daftar paket harga");
+
+    for (let colIdx = 1; colIdx < headerCells.length; colIdx++) {
+      const th = headerCells[colIdx];
+      const isPopular = th.classList.contains("col-popular");
+
+      const card = document.createElement("article");
+      card.className = isPopular ? "card glow-card price-card-m is-popular" : "card glow-card price-card-m";
+
+      // Header
+      const head = document.createElement("div");
+      head.className = "price-card-m-head";
+
+      const popularBadge = th.querySelector(".popular-pill");
+      if (popularBadge) {
+        head.appendChild(popularBadge.cloneNode(true));
+      }
+
+      const nameEl = th.querySelector(".pkg-name");
+      if (nameEl) {
+        head.appendChild(nameEl.cloneNode(true));
+      }
+
+      const priceRow = document.createElement("div");
+      priceRow.className = "price-card-m-price-row";
+      const priceEl = th.querySelector(".pkg-price");
+      const unitEl = th.querySelector(".pkg-unit");
+      if (priceEl) priceRow.appendChild(priceEl.cloneNode(true));
+      if (unitEl) priceRow.appendChild(unitEl.cloneNode(true));
+      head.appendChild(priceRow);
+
+      card.appendChild(head);
+
+      // Features list
+      const list = document.createElement("ul");
+      list.className = "price-card-m-features";
+
+      let footerBtn = null;
+
+      bodyRows.forEach((row) => {
+        const cells = row.querySelectorAll("td");
+        if (cells.length <= colIdx) return;
+
+        const labelText = cells[0].textContent.trim();
+        const valCell = cells[colIdx];
+        const btn = valCell.querySelector("button[data-wa-package]");
+
+        if (btn) {
+          footerBtn = btn.cloneNode(true);
+          footerBtn.classList.add("price-card-m-btn");
+          return;
+        }
+
+        const li = document.createElement("li");
+        const checkYes = valCell.querySelector(".check-yes");
+        const checkNo = valCell.querySelector(".check-no");
+
+        if (checkYes || checkNo) {
+          li.className = checkYes ? "feature-bool" : "feature-bool is-muted";
+          const iconClone = (checkYes || checkNo).cloneNode(true);
+          const spanLabel = document.createElement("span");
+          spanLabel.textContent = labelText;
+          li.appendChild(iconClone);
+          li.appendChild(spanLabel);
+        } else {
+          li.className = "feature-kv";
+          const spanLabel = document.createElement("span");
+          spanLabel.className = "feature-label";
+          spanLabel.textContent = labelText;
+          const strongVal = document.createElement("strong");
+          strongVal.className = "feature-value";
+          strongVal.textContent = valCell.textContent.trim();
+          li.appendChild(spanLabel);
+          li.appendChild(strongVal);
+        }
+
+        list.appendChild(li);
+      });
+
+      card.appendChild(list);
+
+      if (footerBtn) {
+        const footer = document.createElement("div");
+        footer.className = "price-card-m-footer";
+        footer.appendChild(footerBtn);
+        card.appendChild(footer);
+      }
+
+      mobileContainer.appendChild(card);
+    }
+
+    const footnoteText = tableCard.querySelector(".table-footnote > span:first-child");
+    if (footnoteText) {
+      const footnote = document.createElement("p");
+      footnote.className = "price-cards-footnote";
+      footnote.textContent = footnoteText.textContent.trim();
+      mobileContainer.appendChild(footnote);
+    }
+
+    tableCard.parentNode.insertBefore(mobileContainer, tableCard.nextSibling);
+  });
+
   // 3. Cursor-reactive tech spotlight on cards
   const glowCards = document.querySelectorAll(".glow-card");
   const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;

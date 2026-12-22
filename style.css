@@ -2485,10 +2485,174 @@ body.is-loading .price-table tbody td.col-popular {
   border-right-color: transparent !important;
 }
 
+/* Mobile Pricelist Cards (hidden on desktop) */
+.price-cards-mobile {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .scroll-hint {
     display: inline-flex;
   }
+
+  /* Switch pricelist table to 3 stacked cards on mobile */
+  .price-table-card {
+    display: none;
+  }
+
+  .price-cards-mobile {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.price-card-m {
+  padding: 1.35rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.price-card-m.is-popular {
+  background: var(--tech-card-bg);
+  border-color: var(--border-bright);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.price-card-m.is-popular::after {
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--progress-grad);
+  opacity: 0.9;
+}
+
+.price-card-m-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.price-card-m-head .popular-pill {
+  margin-bottom: 0.15rem;
+}
+
+.price-card-m-head .pkg-name {
+  font-size: 1.15rem;
+}
+
+.price-card-m-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.price-card-m-head .pkg-price {
+  font-size: 1.5rem;
+}
+
+.price-card-m-features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.89rem;
+}
+
+.price-card-m-features li.feature-kv {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.price-card-m-features li.feature-kv:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.price-card-m-features .feature-label {
+  color: var(--text-dim);
+  flex: 0 0 44%;
+}
+
+.price-card-m-features .feature-value {
+  color: var(--text);
+  font-weight: 600;
+  text-align: right;
+  flex: 1;
+}
+
+.price-card-m-features li.feature-bool {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.price-card-m-features li.feature-bool:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.price-card-m-features li.feature-bool.is-muted {
+  color: var(--text-dim);
+  text-decoration: line-through;
+  text-decoration-color: rgba(156, 132, 109, 0.45);
+}
+
+.price-card-m-footer {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.price-card-m-btn {
+  width: 100%;
+}
+
+.price-cards-footnote {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.5;
+}
+
+body.is-loading .price-card-m-features li,
+body.is-loading .price-cards-footnote {
+  color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background-image: linear-gradient(
+    90deg,
+    var(--skel-base) 20%,
+    var(--skel-shine) 50%,
+    var(--skel-base) 80%
+  ) !important;
+  background-color: transparent !important;
+  background-size: 200% 100% !important;
+  background-repeat: no-repeat !important;
+  animation: skeletonShimmer 1.35s ease-in-out infinite !important;
+  border-radius: var(--r-xs);
+  user-select: none;
+}
+
+body.is-loading .price-card-m-features span,
+body.is-loading .price-card-m-features strong {
+  color: transparent !important;
+  background: none !important;
 }
 
 /* =========================================================
