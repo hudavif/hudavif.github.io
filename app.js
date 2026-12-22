@@ -29,9 +29,42 @@
     });
   }
 
-  // 2. Mobile menu toggle
+  // 2. Mobile menu toggle & Responsive Layanan submenu
   const menuToggle = document.querySelector(".menu-toggle");
   const mainNav = document.querySelector("#main-nav");
+  const dropdowns = document.querySelectorAll(".nav-dropdown");
+
+  const closeAllDropdowns = () => {
+    dropdowns.forEach((dd) => {
+      dd.classList.remove("is-open");
+      const btn = dd.querySelector(".nav-dropdown-toggle");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  };
+
+  dropdowns.forEach((dd) => {
+    const btn = dd.querySelector(".nav-dropdown-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains("is-open");
+      closeAllDropdowns();
+      dd.classList.toggle("is-open", willOpen);
+      btn.setAttribute("aria-expanded", String(willOpen));
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav-dropdown")) {
+      closeAllDropdowns();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAllDropdowns();
+    }
+  });
 
   if (menuToggle && mainNav) {
     menuToggle.addEventListener("click", () => {
@@ -41,11 +74,13 @@
         "aria-label",
         isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
       );
+      if (!isOpen) closeAllDropdowns();
     });
 
     mainNav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         mainNav.classList.remove("is-open");
+        closeAllDropdowns();
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Buka menu navigasi");
       });
@@ -256,4 +291,15 @@
       }, 650);
     });
   }
+
+  // 6. Service Package Buttons -> Open WhatsApp Modal Pre-filled
+  document.querySelectorAll("[data-wa-package]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pkg = btn.getAttribute("data-wa-package") || "";
+      if (chatMessageInput && pkg) {
+        chatMessageInput.value = `Saya tertarik memesan layanan *${pkg}*. Mohon info ketersediaan dan detail selanjutnya.`;
+      }
+      setChatOpen(true);
+    });
+  });
 })();
