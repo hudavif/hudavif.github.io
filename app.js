@@ -283,6 +283,8 @@
   window.addEventListener("scroll", onScrollOrResize, { passive: true });
   window.addEventListener("resize", onScrollOrResize, { passive: true });
 
+  let openSalamOnReady = null;
+
   const finishSkeleton = (() => {
     let done = false;
     return () => {
@@ -300,6 +302,10 @@
         if (topProgress) topProgress.classList.add("is-scroll-mode");
         updateScrollProgress();
       }, 260);
+
+      if (typeof openSalamOnReady === "function") {
+        window.setTimeout(openSalamOnReady, 220);
+      }
     };
   })();
 
@@ -414,5 +420,67 @@
       }
       setChatOpen(true);
     });
+  });
+
+  // 7. Islamic Welcome Greeting Popup (Salam Modal)
+  const salamModal = document.querySelector("#salam-modal");
+  const salamBackdrop = document.querySelector("#salam-backdrop");
+  const salamClose = document.querySelector("#salam-close");
+  const salamEnter = document.querySelector("#salam-enter");
+  const salamLayanan = document.querySelector("#salam-layanan");
+  const salamStorageKey = "salam_popup_dismissed";
+
+  const setSalamOpen = (open) => {
+    if (!salamModal || !salamBackdrop) return;
+    salamModal.classList.toggle("is-open", open);
+    salamBackdrop.classList.toggle("is-open", open);
+    document.body.classList.toggle("salam-open", open);
+    salamModal.setAttribute("aria-hidden", String(!open));
+    salamBackdrop.setAttribute("aria-hidden", String(!open));
+
+    if (open && salamEnter) {
+      window.setTimeout(() => salamEnter.focus(), 180);
+    } else if (!open) {
+      try {
+        sessionStorage.setItem(salamStorageKey, "1");
+      } catch (_) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+  };
+
+  openSalamOnReady = () => {
+    if (!salamModal) return;
+    let dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem(salamStorageKey) === "1";
+    } catch (_) {
+      dismissed = false;
+    }
+    if (!dismissed) {
+      setSalamOpen(true);
+    }
+  };
+
+  if (salamClose) {
+    salamClose.addEventListener("click", () => setSalamOpen(false));
+  }
+
+  if (salamEnter) {
+    salamEnter.addEventListener("click", () => setSalamOpen(false));
+  }
+
+  if (salamLayanan) {
+    salamLayanan.addEventListener("click", () => setSalamOpen(false));
+  }
+
+  if (salamBackdrop) {
+    salamBackdrop.addEventListener("click", () => setSalamOpen(false));
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && salamModal && salamModal.classList.contains("is-open")) {
+      setSalamOpen(false);
+    }
   });
 })();

@@ -316,6 +316,67 @@
     </div>
   </footer>
 
+  <!-- Islamic Welcome Greeting Popup -->
+  <div id="salam-backdrop" class="salam-backdrop" aria-hidden="true"></div>
+  <div
+    id="salam-modal"
+    class="salam-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="salam-modal-title"
+    aria-describedby="salam-modal-desc"
+    aria-hidden="true"
+  >
+    <span class="corner corner-tl" aria-hidden="true"></span>
+    <span class="corner corner-tr" aria-hidden="true"></span>
+    <span class="corner corner-bl" aria-hidden="true"></span>
+    <span class="corner corner-br" aria-hidden="true"></span>
+
+    <button type="button" id="salam-close" class="salam-close-btn" aria-label="Tutup salam penyambutan">
+      <iconify-icon icon="solar:close-circle-linear" width="22" height="22"></iconify-icon>
+    </button>
+
+    <div class="salam-header">
+      <div class="salam-emblem" aria-hidden="true">
+        <iconify-icon icon="solar:moon-stars-bold-duotone" width="28" height="28"></iconify-icon>
+      </div>
+      <span class="salam-eyebrow">
+        <iconify-icon icon="solar:star-shine-bold-duotone" width="14" height="14"></iconify-icon>
+        <span>Ahlan wa Sahlan</span>
+      </span>
+      <p class="salam-arabic" dir="rtl" lang="ar">
+        اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
+      </p>
+      <h2 id="salam-modal-title" class="salam-title">
+        Assalamu'alaikum <span class="text-gradient">Warahmatullahi Wabarakatuh</span>
+      </h2>
+    </div>
+
+    <div class="salam-body">
+      <p id="salam-modal-desc" class="salam-desc">
+        Selamat datang di ruang digital <strong>M. Darul Huda Al Avif</strong>.
+        Semoga Allah ﷻ senantiasa melimpahkan rahmat, keberkahan ilmu, dan kemudahan
+        dalam setiap langkah kita.
+      </p>
+
+      <div class="salam-quote">
+        <p class="salam-quote-ar" dir="rtl" lang="ar">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</p>
+        <p class="salam-quote-id">"Sebaik-baik manusia adalah yang paling bermanfaat bagi sesama."</p>
+      </div>
+
+      <div class="salam-actions">
+        <button type="button" id="salam-enter" class="btn btn-primary salam-enter-btn">
+          <iconify-icon icon="solar:check-circle-bold-duotone" width="19" height="19"></iconify-icon>
+          <span>Wa'alaikumussalam · Lanjutkan</span>
+        </button>
+        <a href="layanan.html" id="salam-layanan" class="btn btn-secondary salam-secondary-btn">
+          <iconify-icon icon="solar:tag-price-bold-duotone" width="18" height="18"></iconify-icon>
+          <span>Lihat Layanan</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Chat Button & Animated WhatsApp Modal -->
   <div id="chat-backdrop" class="chat-backdrop" aria-hidden="true"></div>
   <div id="chat-modal" class="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chat-modal-title" aria-hidden="true">

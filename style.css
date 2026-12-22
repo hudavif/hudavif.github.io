@@ -2830,7 +2830,225 @@ body.is-loading .price-card-m-features strong {
 
   .chat-modal,
   .chat-backdrop,
-  .chat-fab {
+  .chat-fab,
+  .salam-modal,
+  .salam-backdrop {
     transition: none;
+  }
+}
+
+/* =========================================================
+   Islamic Welcome Greeting Popup (Salam Modal)
+   ========================================================= */
+body.salam-open {
+  overflow: hidden;
+}
+
+.salam-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(10, 6, 3, 0.72);
+  backdrop-filter: blur(7px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+[data-theme="light"] .salam-backdrop {
+  background: rgba(42, 25, 15, 0.45);
+}
+
+.salam-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.salam-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 71;
+  width: min(490px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: var(--surface-strong);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--r-lg);
+  box-shadow:
+    0 28px 70px rgba(6, 3, 1, 0.62),
+    0 0 48px rgba(215, 166, 116, 0.18);
+  padding: 1.75rem 1.65rem 1.6rem;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -46%) scale(0.93);
+  transition:
+    opacity 0.3s ease,
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.3s ease;
+}
+
+[data-theme="light"] .salam-modal {
+  box-shadow:
+    0 24px 60px rgba(79, 44, 23, 0.22),
+    0 0 36px rgba(196, 143, 91, 0.2);
+}
+
+.salam-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.salam-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--inner-surface);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.salam-close-btn:hover {
+  background: var(--inner-surface-hover);
+  color: var(--text);
+  border-color: var(--border-bright);
+}
+
+.salam-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.salam-emblem {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--grad-primary);
+  color: #fffaf3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 244, 228, 0.28);
+  box-shadow: 0 10px 26px rgba(139, 86, 48, 0.36);
+  margin-bottom: 0.15rem;
+}
+
+.salam-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-tag);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.salam-arabic {
+  margin: 0.35rem 0 0;
+  font-family: "Amiri", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", Georgia, serif;
+  font-size: clamp(1.38rem, 4vw, 1.72rem);
+  line-height: 1.75;
+  color: var(--brown-glow);
+  font-weight: 600;
+}
+
+[data-theme="light"] .salam-arabic {
+  color: var(--brown-dark);
+}
+
+.salam-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.8vw, 1.32rem);
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.salam-body {
+  margin-top: 0.9rem;
+}
+
+.salam-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.salam-desc strong {
+  color: var(--text);
+}
+
+.salam-quote {
+  margin: 1.05rem 0 1.2rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--inner-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.salam-quote-ar {
+  margin: 0 0 0.3rem;
+  font-family: "Amiri", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--brown-light);
+}
+
+.salam-quote-id {
+  margin: 0;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.salam-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+}
+
+.salam-enter-btn,
+.salam-secondary-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+@media (max-width: 520px) {
+  .salam-modal {
+    padding: 1.45rem 1.15rem 1.25rem;
+  }
+
+  .salam-actions {
+    flex-direction: column;
+  }
+
+  .salam-enter-btn,
+  .salam-secondary-btn {
+    width: 100%;
   }
 }
