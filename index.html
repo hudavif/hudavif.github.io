@@ -87,6 +87,9 @@
         </a>
       </nav>
     </div>
+    <div id="top-progress" class="top-progress" aria-hidden="true">
+      <div id="top-progress-bar" class="top-progress-bar"></div>
+    </div>
   </header>
 
   <main id="beranda" aria-busy="true">
@@ -571,6 +574,90 @@
     </div>
   </footer>
 
+  <!-- Floating Chat Button & Animated WhatsApp Modal -->
+  <div id="chat-backdrop" class="chat-backdrop" aria-hidden="true"></div>
+
+  <div
+    id="chat-modal"
+    class="chat-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="chat-modal-title"
+    aria-hidden="true"
+  >
+    <div class="chat-modal-header">
+      <div class="chat-profile">
+        <div class="chat-avatar-wrap">
+          <img src="profile.png" alt="M. Darul Huda Al Avif" class="chat-avatar" width="40" height="40" />
+          <span class="chat-online-dot" aria-hidden="true"></span>
+        </div>
+        <div>
+          <h3 id="chat-modal-title">M. Darul Huda Al Avif</h3>
+          <p>Terhubung langsung ke WhatsApp</p>
+        </div>
+      </div>
+      <button type="button" id="chat-close" class="chat-close-btn" aria-label="Tutup form chat">
+        <iconify-icon icon="solar:close-circle-linear" width="22" height="22"></iconify-icon>
+      </button>
+    </div>
+
+    <form id="chat-form" class="chat-form" novalidate>
+      <p class="chat-greeting">
+        Silakan isi nama dan pesan Anda, nanti akan langsung diarahkan ke WhatsApp.
+      </p>
+
+      <div class="chat-field">
+        <label for="chat-name">
+          <iconify-icon icon="solar:user-rounded-bold-duotone" width="15" height="15"></iconify-icon>
+          <span>Nama</span>
+        </label>
+        <input
+          type="text"
+          id="chat-name"
+          name="name"
+          placeholder="Masukkan nama Anda"
+          autocomplete="name"
+          required
+        />
+      </div>
+
+      <div class="chat-field">
+        <label for="chat-message">
+          <iconify-icon icon="solar:chat-round-dots-bold-duotone" width="15" height="15"></iconify-icon>
+          <span>Pesan</span>
+        </label>
+        <textarea
+          id="chat-message"
+          name="message"
+          rows="4"
+          placeholder="Tulis pesan atau keperluan Anda..."
+          required
+        ></textarea>
+      </div>
+
+      <p id="chat-feedback" class="chat-feedback" role="status" aria-live="polite"></p>
+
+      <button type="submit" class="btn btn-primary chat-submit">
+        <iconify-icon icon="solar:plain-2-bold-duotone" width="19" height="19"></iconify-icon>
+        <span>Kirim ke WhatsApp</span>
+      </button>
+    </form>
+  </div>
+
+  <button
+    type="button"
+    id="chat-fab"
+    class="chat-fab"
+    aria-label="Buka chat WhatsApp"
+    aria-expanded="false"
+    aria-controls="chat-modal"
+  >
+    <iconify-icon class="fab-icon-chat" icon="solar:chat-round-dots-bold-duotone" width="25" height="25"></iconify-icon>
+    <iconify-icon class="fab-icon-close" icon="solar:close-circle-linear" width="25" height="25"></iconify-icon>
+    <span class="fab-label">Chat</span>
+    <span class="fab-online-dot" aria-hidden="true"></span>
+  </button>
+
   <script>
     // Theme toggle (Light / Dark) with persistence
     const themeToggle = document.querySelector(".theme-toggle");
@@ -641,9 +728,27 @@
       });
     }
 
-    // Skeleton loading 1:1 transition
+    // Skeleton loading 1:1 + Top progress bar synced
     const mainEl = document.querySelector("main");
     const revealItems = document.querySelectorAll(".reveal");
+    const topProgress = document.querySelector("#top-progress");
+    const topProgressBar = document.querySelector("#top-progress-bar");
+
+    let progressValue = 8;
+    const setProgress = (value) => {
+      progressValue = Math.min(100, Math.max(progressValue, value));
+      if (topProgressBar) {
+        topProgressBar.style.width = `${progressValue}%`;
+      }
+    };
+
+    setProgress(16);
+    const progressTimer = window.setInterval(() => {
+      if (progressValue < 88) {
+        const step = progressValue < 50 ? 12 : progressValue < 75 ? 6 : 2;
+        setProgress(progressValue + step);
+      }
+    }, 110);
 
     const startScrollReveal = () => {
       if ("IntersectionObserver" in window) {
@@ -665,15 +770,49 @@
       }
     };
 
+    let isScrollTracking = false;
+    let scrollTicking = false;
+
+    const updateScrollProgress = () => {
+      if (!isScrollTracking || !topProgressBar || !topProgress) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+      const percent = ratio * 100;
+      topProgressBar.style.width = `${percent.toFixed(2)}%`;
+      topProgress.classList.toggle("is-empty", percent < 0.2);
+    };
+
+    const onScrollOrResize = () => {
+      if (!isScrollTracking || scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(() => {
+        updateScrollProgress();
+        scrollTicking = false;
+      });
+    };
+
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+
     const finishSkeleton = (() => {
       let done = false;
       return () => {
         if (done) return;
         done = true;
+        window.clearInterval(progressTimer);
+        setProgress(100);
         document.body.classList.remove("is-loading");
         document.body.classList.add("skeleton-done");
         if (mainEl) mainEl.setAttribute("aria-busy", "false");
         startScrollReveal();
+
+        // Transition smoothly from loading bar into scroll-progress bar
+        window.setTimeout(() => {
+          isScrollTracking = true;
+          if (topProgress) topProgress.classList.add("is-scroll-mode");
+          updateScrollProgress();
+        }, 280);
       };
     })();
 
@@ -692,6 +831,92 @@
       window.addEventListener("load", scheduleFinish, { once: true });
       // Safety fallback in case external CDN/assets take too long
       window.setTimeout(finishSkeleton, 1800);
+    }
+
+    // Floating WhatsApp Chat Modal
+    const chatFab = document.querySelector("#chat-fab");
+    const chatModal = document.querySelector("#chat-modal");
+    const chatBackdrop = document.querySelector("#chat-backdrop");
+    const chatClose = document.querySelector("#chat-close");
+    const chatForm = document.querySelector("#chat-form");
+    const chatNameInput = document.querySelector("#chat-name");
+    const chatMessageInput = document.querySelector("#chat-message");
+    const chatFeedback = document.querySelector("#chat-feedback");
+    const waNumber = "6285792412090";
+
+    const setChatOpen = (open) => {
+      if (!chatFab || !chatModal || !chatBackdrop) return;
+      chatModal.classList.toggle("is-open", open);
+      chatBackdrop.classList.toggle("is-open", open);
+      chatFab.classList.toggle("is-open", open);
+      chatFab.setAttribute("aria-expanded", String(open));
+      chatFab.setAttribute(
+        "aria-label",
+        open ? "Tutup chat WhatsApp" : "Buka chat WhatsApp"
+      );
+      chatModal.setAttribute("aria-hidden", String(!open));
+      chatBackdrop.setAttribute("aria-hidden", String(!open));
+
+      if (open && chatNameInput) {
+        if (chatFeedback) {
+          chatFeedback.textContent = "";
+          chatFeedback.className = "chat-feedback";
+        }
+        window.setTimeout(() => chatNameInput.focus(), 180);
+      }
+    };
+
+    if (chatFab) {
+      chatFab.addEventListener("click", () => {
+        const isOpen = chatModal ? chatModal.classList.contains("is-open") : false;
+        setChatOpen(!isOpen);
+      });
+    }
+
+    if (chatClose) {
+      chatClose.addEventListener("click", () => setChatOpen(false));
+    }
+
+    if (chatBackdrop) {
+      chatBackdrop.addEventListener("click", () => setChatOpen(false));
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && chatModal && chatModal.classList.contains("is-open")) {
+        setChatOpen(false);
+      }
+    });
+
+    if (chatForm && chatNameInput && chatMessageInput && chatFeedback) {
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = chatNameInput.value.trim();
+        const message = chatMessageInput.value.trim();
+
+        if (!name || !message) {
+          chatFeedback.textContent = "Mohon lengkapi nama dan pesan terlebih dahulu.";
+          chatFeedback.className = "chat-feedback is-error";
+          if (!name) {
+            chatNameInput.focus();
+          } else {
+            chatMessageInput.focus();
+          }
+          return;
+        }
+
+        const text = `Assalamu'alaikum, saya *${name}*.\n\n${message}`;
+        const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+
+        chatFeedback.textContent = "Mengalihkan ke WhatsApp...";
+        chatFeedback.className = "chat-feedback is-success";
+
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+
+        window.setTimeout(() => {
+          chatForm.reset();
+          setChatOpen(false);
+        }, 650);
+      });
     }
   </script>
 </body>
