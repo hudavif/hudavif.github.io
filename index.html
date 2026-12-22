@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M. Darul Huda Al Avif — Website Personal</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#beranda" class="brand">Huda Avif<span>.</span></a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <iconify-icon class="icon-open" icon="solar:hamburger-menu-linear" width="24" height="24"></iconify-icon>
+        <iconify-icon class="icon-close" icon="solar:close-circle-linear" width="24" height="24"></iconify-icon>
+      </button>
+
+      <nav id="main-nav" class="nav" aria-label="Navigasi utama">
+        <a href="#tentang">
+          <iconify-icon icon="solar:user-rounded-linear" width="18" height="18"></iconify-icon>
+          <span>Tentang</span>
+        </a>
+        <a href="#keahlian">
+          <iconify-icon icon="solar:code-linear" width="18" height="18"></iconify-icon>
+          <span>Keahlian</span>
+        </a>
+        <a href="#proyek">
+          <iconify-icon icon="solar:folder-linear" width="18" height="18"></iconify-icon>
+          <span>Proyek</span>
+        </a>
+        <a href="#kontak">
+          <iconify-icon icon="solar:letter-linear" width="18" height="18"></iconify-icon>
+          <span>Kontak</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="badge">
+          <iconify-icon icon="solar:user-rounded-bold-duotone" width="18" height="18"></iconify-icon>
+          <span>Halo, selamat datang</span>
+        </p>
+        <h1>M. Darul Huda Al Avif</h1>
+        <p class="hero-subtitle">
+          Seorang pembelajar dan pengembang web yang senang membangun tampilan
+          sederhana, rapi, dan nyaman digunakan di berbagai ukuran layar.
+        </p>
+        <div class="hero-actions">
+          <a href="#kontak" class="btn btn-primary">
+            <iconify-icon icon="solar:letter-linear" width="20" height="20"></iconify-icon>
+            <span>Hubungi Saya</span>
+          </a>
+          <a href="#proyek" class="btn btn-secondary">
+            <iconify-icon icon="solar:folder-linear" width="20" height="20"></iconify-icon>
+            <span>Lihat Proyek</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang -->
+    <section id="tentang" class="section">
+      <div class="container">
+        <h2 class="section-title">
+          <iconify-icon icon="solar:user-rounded-bold-duotone" width="28" height="28"></iconify-icon>
+          <span>Tentang Saya</span>
+        </h2>
+        <div class="about-grid">
+          <div class="card about-text">
+            <p>
+              Saya adalah <strong>M. Darul Huda Al Avif</strong>. Website ini
+              saya buat sebagai ruang personal untuk memperkenalkan diri,
+              merangkum minat, dan mendokumentasikan berbagai proyek yang sedang
+              maupun telah saya kerjakan.
+            </p>
+            <p>
+              Saya tertarik pada pengembangan web modern, penulisan kode yang
+              bersih, serta antarmuka yang ringan dan responsif untuk desktop,
+              tablet, maupun ponsel.
+            </p>
+          </div>
+          <div class="card about-info">
+            <dl class="info-list">
+              <div class="info-item">
+                <span class="info-icon">
+                  <iconify-icon icon="solar:user-rounded-bold-duotone" width="22" height="22"></iconify-icon>
+                </span>
+                <div>
+                  <dt>Nama</dt>
+                  <dd>M. Darul Huda Al Avif</dd>
+                </div>
+              </div>
+              <div class="info-item">
+                <span class="info-icon">
+                  <iconify-icon icon="solar:map-point-bold-duotone" width="22" height="22"></iconify-icon>
+                </span>
+                <div>
+                  <dt>Lokasi</dt>
+                  <dd>Indonesia</dd>
+                </div>
+              </div>
+              <div class="info-item">
+                <span class="info-icon">
+                  <iconify-icon icon="solar:letter-bold-duotone" width="22" height="22"></iconify-icon>
+                </span>
+                <div>
+                  <dt>Email</dt>
+                  <dd><a href="mailto:afvufaqoth@gmail.com">afvufaqoth@gmail.com</a></dd>
+                </div>
+              </div>
+              <div class="info-item">
+                <span class="info-icon">
+                  <iconify-icon icon="solar:global-linear" width="22" height="22"></iconify-icon>
+                </span>
+                <div>
+                  <dt>GitHub</dt>
+                  <dd>
+                    <a href="https://github.com/hudavif" target="_blank" rel="noopener noreferrer">
+                      github.com/hudavif
+                    </a>
+                  </dd>
+                </div>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="keahlian" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">
+          <iconify-icon icon="solar:programming-bold-duotone" width="28" height="28"></iconify-icon>
+          <span>Keahlian</span>
+        </h2>
+        <div class="skills-grid">
+          <div class="card skill-card">
+            <div class="skill-icon">
+              <iconify-icon icon="solar:code-circle-bold-duotone" width="26" height="26"></iconify-icon>
+            </div>
+            <div>
+              <h3>HTML &amp; CSS</h3>
+              <p>Menyusun struktur halaman yang semantik dan tata letak responsif.</p>
+            </div>
+          </div>
+          <div class="card skill-card">
+            <div class="skill-icon">
+              <iconify-icon icon="solar:palette-bold-duotone" width="26" height="26"></iconify-icon>
+            </div>
+            <div>
+              <h3>Desain Antarmuka</h3>
+              <p>Merancang tampilan yang bersih, seimbang, dan mudah dibaca.</p>
+            </div>
+          </div>
+          <div class="card skill-card">
+            <div class="skill-icon">
+              <iconify-icon icon="solar:layers-bold-duotone" width="26" height="26"></iconify-icon>
+            </div>
+            <div>
+              <h3>Git &amp; GitHub</h3>
+              <p>Mengelola versi kode dan kolaborasi proyek secara terstruktur.</p>
+            </div>
+          </div>
+          <div class="card skill-card">
+            <div class="skill-icon">
+              <iconify-icon icon="solar:laptop-minimalistic-bold-duotone" width="26" height="26"></iconify-icon>
+            </div>
+            <div>
+              <h3>Pengembangan Web</h3>
+              <p>Membangun website statis maupun dinamis dari konsep hingga rilis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyek -->
+    <section id="proyek" class="section">
+      <div class="container">
+        <h2 class="section-title">
+          <iconify-icon icon="solar:folder-bold-duotone" width="28" height="28"></iconify-icon>
+          <span>Proyek</span>
+        </h2>
+        <div class="projects-grid">
+          <article class="card project-card">
+            <div class="project-thumb thumb-blue">
+              <iconify-icon icon="solar:window-frame-bold-duotone" width="44" height="44"></iconify-icon>
+              <span class="project-index">01</span>
+            </div>
+            <div class="project-body">
+              <h3>Website Personal</h3>
+              <p>Halaman profil sederhana berbasis HTML dan CSS murni yang responsif di desktop maupun ponsel.</p>
+              <a href="https://github.com/hudavif/web_mybrand" target="_blank" rel="noopener noreferrer" class="text-link">
+                <span>Lihat repository</span>
+                <iconify-icon icon="solar:arrow-right-up-outline" width="18" height="18"></iconify-icon>
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-thumb thumb-slate">
+              <iconify-icon icon="solar:folder-bold-duotone" width="44" height="44"></iconify-icon>
+              <span class="project-index">02</span>
+            </div>
+            <div class="project-body">
+              <h3>Catatan Proyek Berikutnya</h3>
+              <p>Ruang ini bisa diganti dengan deskripsi proyek, aplikasi, atau eksperimen yang ingin ditampilkan.</p>
+              <a href="https://github.com/hudavif" target="_blank" rel="noopener noreferrer" class="text-link">
+                <span>Kunjungi GitHub</span>
+                <iconify-icon icon="solar:arrow-right-up-outline" width="18" height="18"></iconify-icon>
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-thumb thumb-teal">
+              <iconify-icon icon="solar:palette-bold-duotone" width="44" height="44"></iconify-icon>
+              <span class="project-index">03</span>
+            </div>
+            <div class="project-body">
+              <h3>Eksperimen Tampilan</h3>
+              <p>Kumpulan latihan layout, tipografi, dan komponen UI ringan menggunakan HTML &amp; CSS.</p>
+              <a href="https://github.com/hudavif" target="_blank" rel="noopener noreferrer" class="text-link">
+                <span>Kunjungi GitHub</span>
+                <iconify-icon icon="solar:arrow-right-up-outline" width="18" height="18"></iconify-icon>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="section section-alt">
+      <div class="container">
+        <div class="card contact-card">
+          <div class="contact-badge-icon">
+            <iconify-icon icon="solar:letter-bold-duotone" width="32" height="32"></iconify-icon>
+          </div>
+          <h2>Mari Terhubung</h2>
+          <p>
+            Tertarik berdiskusi, berkolaborasi, atau sekadar menyapa? Silakan
+            kirim pesan melalui email atau kunjungi profil GitHub saya.
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:afvufaqoth@gmail.com" class="btn btn-primary">
+              <iconify-icon icon="solar:letter-linear" width="20" height="20"></iconify-icon>
+              <span>afvufaqoth@gmail.com</span>
+            </a>
+            <a href="https://github.com/hudavif" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <iconify-icon icon="solar:link-round-linear" width="20" height="20"></iconify-icon>
+              <span>GitHub @hudavif</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrapper">
+      <p>© 2026 M. Darul Huda Al Avif</p>
+      <p class="footer-note">
+        <iconify-icon icon="solar:code-linear" width="16" height="16"></iconify-icon>
+        <span>Dibuat dengan HTML, CSS &amp; Solar Icons</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector("#main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
+        );
+      });
+
+      mainNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mainNav.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Buka menu navigasi");
+        });
+      });
+    }
+  </script>
+</body>
+</html>
